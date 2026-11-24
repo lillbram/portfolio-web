@@ -21,11 +21,11 @@ function shortTitle(project) {
   return project.title.split(" — ")[0];
 }
 function leadTag(project) {
-  const stats = getSection(project, "stats");
-  if (!stats || !stats.items.length) return null;
-  const s = stats.items[0];
-  return `Est. ${s.value} ${s.label}`;
+  return project.badge || null;
 }
+// Set to a real headshot path (e.g. "bob-headshot.webp") to show it on Home and About.
+const HEADSHOT = null;
+
 
 /* ── shared: Header ── */
 function HeaderNavV2({ route, onNav }) {
@@ -92,7 +92,7 @@ function FooterV2() {
             Let's build products that users love and businesses need.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--v2-mist)", margin: 0 }}>
-            Currently looking for Senior Product Designer roles or consulting opportunities. Based in Jakarta, Indonesia. Open to remote.
+            Open to Product Designer roles and freelance projects. Based in Jakarta, Indonesia (UTC+7). Open to remote, worldwide.
           </p>
         </div>
         <div className="v2-footer-contact" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -120,7 +120,7 @@ function FooterV2() {
       <div className="v2-footer-line" />
       <div className="v2-footer-bottom">
         <span>© 2026 Bob Ellson. All rights reserved.</span>
-        <span>Designed by Bob Ellson · Built in 2026</span>
+        <span>Designed by Bob Ellson</span>
       </div>
     </div>
   );
@@ -129,6 +129,7 @@ function FooterV2() {
 /* ── shared: Work card ── */
 function WorkCardV2({ project, onOpen }) {
   return (
+    <div className="v2-work-card-wrap">
     <a href={"/project/" + project.id + "/"} className="v2-work-card" onClick={(e) => { e.preventDefault(); onOpen(project); }}>
       {project.coverImg
         ? <img className="v2-work-img" src={project.coverImg} alt={project.title} />
@@ -140,65 +141,121 @@ function WorkCardV2({ project, onOpen }) {
       </div>
       <p className="v2-work-desc">{project.subtitle}</p>
     </a>
+    {project.demo && (
+      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-demo-link">Try it live ↗</a>
+    )}
+    </div>
   );
 }
 
 /* ── Page: Home ── */
+const HOW_I_WORK = [
+  { n: "01", t: "Research", d: "Talk to users and map the system before screens." },
+  { n: "02", t: "Prototype in code", d: "Working prototypes built with Claude Code, tested on real devices." },
+  { n: "03", t: "Ship with engineers", d: "Front-end knowledge makes handoff clean." },
+];
+// Add { quote, name, role } objects here. The section stays hidden while this is empty.
+const TESTIMONIALS = [];
+
 function HomeV2({ projects, onOpen, onNav }) {
+  const deepIds = ["pos", "career-solution"];
+  const deep = deepIds.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+  const more = projects.filter((p) => !deepIds.includes(p.id));
   return (
     <>
       <div className="v2-hero">
-        <div>
+        <div className="v2-hero-copy">
           <div className="v2-hero-kicker">Hi, I'm Bob Ellson</div>
-          <h1 className="v2-hero-title">Product Designer<br />UI/UX</h1>
+          <h1 className="v2-hero-title">Product Designer for complex B2B systems.</h1>
+          <p className="v2-hero-sub">
+            I built 2 design systems and a POS from zero to launch, and I prototype in real code.
+          </p>
+          <div className="v2-hero-ctas">
+            <a href="/work/" className="v2-btn-primary" onClick={(e) => onNav(e, "/work/")}>View Work</a>
+            <a href="/#contact" className="v2-btn-secondary" onClick={(e) => onNav(e, "/#contact")}>Get in Touch</a>
+          </div>
         </div>
-        <p className="v2-hero-sub">
-          I turn complex user research &amp; requirements into simple, elegant products that convert.
-        </p>
-        <div className="v2-hero-ctas">
-          <a href="/work/" className="v2-btn-primary" onClick={(e) => onNav(e, "/work/")}>View Work</a>
-          <a href="/#contact" className="v2-btn-secondary" onClick={(e) => onNav(e, "/#contact")}>Get in Touch</a>
-        </div>
+        <img className="v2-hero-shot" src="pos-order.webp" alt="POS order screen designed for Kalbe partner stores" />
       </div>
 
       <div className="v2-container v2-section">
         <div className="v2-section-head">
           <h2 className="v2-h2">Selected Work</h2>
-          <a href="/work/" className="v2-link" onClick={(e) => onNav(e, "/work/")}>View all {projects.length} case studies →</a>
+          <a href="/work/" className="v2-link" onClick={(e) => onNav(e, "/work/")}>View all {projects.length} projects →</a>
         </div>
-        <div className="v2-work-grid">
-          {projects.map((p) => <WorkCardV2 key={p.id} project={p} onOpen={onOpen} />)}
+        <div className="v2-work-grid v2-work-grid--2">
+          {deep.map((p) => <WorkCardV2 key={p.id} project={p} onOpen={onOpen} />)}
         </div>
       </div>
 
-      <div className="v2-container v2-about-preview">
-        <img className="v2-about-photo" src={projects[0].coverImg} alt="Bob Ellson" />
+      <div className="v2-container v2-section" style={{ paddingTop: 0 }}>
+        <div className="v2-section-head">
+          <h2 className="v2-h2">More work</h2>
+        </div>
+        <div className="v2-work-grid">
+          {more.map((p) => <WorkCardV2 key={p.id} project={p} onOpen={onOpen} />)}
+        </div>
+      </div>
+
+      <div className="v2-how-band">
+        <div className="v2-container v2-section">
+          <h2 className="v2-h2" style={{ marginBottom: 28 }}>How I work</h2>
+          <div className="v2-how-grid">
+            {HOW_I_WORK.map((h) => (
+              <div key={h.n} className="v2-how-step">
+                <div className="v2-how-n">{h.n}</div>
+                <div className="v2-how-t">{h.t}</div>
+                <p className="v2-how-d">{h.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="v2-body" style={{ margin: "28px 0 0", maxWidth: 760 }}>
+            I use AI as a thinking partner for edge cases, UX copy and design system iteration. Core design decisions stay mine.
+          </p>
+        </div>
+      </div>
+
+      {TESTIMONIALS.length > 0 && (
+        <div className="v2-container v2-section">
+          <h2 className="v2-h2" style={{ marginBottom: 24 }}>What people say</h2>
+          <div className="v2-quote-grid">
+            {TESTIMONIALS.map((t, i) => (
+              <figure key={i} className="v2-quote">
+                <blockquote>{t.quote}</blockquote>
+                <figcaption>{t.name}, {t.role}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className={"v2-container v2-about-preview" + (HEADSHOT ? "" : " v2-about-preview--solo")}>
+        {HEADSHOT && <img className="v2-about-photo" src={HEADSHOT} alt="Bob Ellson" />}
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div className="v2-eyebrow">Hello, I'm Bob</div>
           <h2 style={{ fontSize: 47, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0, lineHeight: 1.25 }}>
-            Bridging business objectives with customer desire.
+            Product Designer in Jakarta.
           </h2>
           <p className="v2-body" style={{ margin: 0 }}>
-            With over 5 years in the digital product space, I design digital workflows that solve complex logistics and scale operations. I believe perfect design is useless unless it converts.
+            5 years taking B2B and mobile products from 0 to 1.
           </p>
           <a href="/about/" className="v2-btn-primary" style={{ alignSelf: "flex-start" }} onClick={(e) => onNav(e, "/about/")}>More about me &amp; resume →</a>
         </div>
       </div>
 
       <div className="v2-contact-band">
-        <div className="v2-container v2-contact">
+        <div className="v2-container v2-contact v2-contact--solo">
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 24 }}>
             <h2 style={{ fontSize: "clamp(36px, 8vw, 62px)", fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>
               Have a project in mind?
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: "var(--v2-slate)", margin: 0 }}>
-              I'm currently open to new product design opportunities and freelance collaborations.
+              I'm open to Product Designer roles and freelance projects.
             </p>
             <a href="mailto:abrahambobellson@gmail.com" className="v2-btn-primary" style={{ alignSelf: "flex-start" }}>
-              Get in Touch
+              Email me
             </a>
           </div>
-          <img className="v2-contact-photo" src={projects[1].coverImg} alt="Workspace" />
         </div>
       </div>
     </>
@@ -215,7 +272,7 @@ function WorkIndexV2({ projects, onOpen }) {
       <div style={{ padding: "96px 0 0" }}>
         <h1 className="v2-h2" style={{ fontSize: 62 }}>Selected Work</h1>
         <p className="v2-body" style={{ maxWidth: 800, marginTop: 16 }}>
-          Case studies that go deep into problem mapping, quick design prototyping, code alignment, and exact outcomes.
+          Case studies on B2B systems, design systems and mobile products, with live demos you can try.
         </p>
       </div>
       <div className="v2-filter-row">
@@ -358,6 +415,146 @@ function ContextBlock({ block, project }) {
   );
 }
 
+/* ── POS story blocks ── */
+function StoryDecisions({ items }) {
+  return (
+    <div className="v2-decisions">
+      {items.map((d, i) => (
+        <div key={i} className="v2-decision">
+          <div className="v2-decision-n">Decision {i + 1}</div>
+          <h3 className="v2-decision-t">{d.title}</h3>
+          <dl>
+            <dt>Chose</dt><dd>{d.chose}</dd>
+            <dt>Rejected</dt><dd>{d.rejected}</dd>
+            <dt>Why</dt><dd>{d.why}</dd>
+            <dt>What happened</dt><dd>{d.result}</dd>
+          </dl>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DesignSystemV2({ ds }) {
+  const light = ["#F8F6F1"];
+  return (
+    <div className="v2-ds">
+      <p className="v2-ctx-body" style={{ marginBottom: 28, maxWidth: 820 }}>{ds.intro}</p>
+
+      <div className="v2-ds-label">Color</div>
+      <div className="v2-ds-colors">
+        {ds.colors.map((c) => (
+          <div key={c.hex}>
+            <div className="v2-ds-swatch" style={{ background: c.hex, border: light.includes(c.hex) ? "1px solid var(--v2-border)" : "none" }} />
+            <div className="v2-ds-name">{c.name}</div>
+            <div className="v2-ds-mono">{c.hex}</div>
+            <div className="v2-ds-use">{c.use}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="v2-ds-label">Type scale (Inter)</div>
+      <div className="v2-ds-type">
+        {ds.type.map((t) => (
+          <div key={t.label} className="v2-ds-type-row">
+            <div className="v2-ds-mono">{t.size}px / {t.weight}</div>
+            <div style={{ fontSize: Math.min(t.size, 24), fontWeight: t.weight, textTransform: t.size === 11 ? "uppercase" : "none", letterSpacing: t.size === 11 ? ".06em" : "normal" }}>{t.label}</div>
+            <div className="v2-ds-use">{t.use}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="v2-ds-label">Spacing</div>
+      <div className="v2-ds-spacing">
+        {ds.spacing.map((n) => (
+          <div key={n} style={{ textAlign: "center" }}>
+            <div style={{ width: Math.min(n * 1.4, 64), height: Math.min(n * 1.4, 64), background: "#3D55CC", borderRadius: 4, opacity: .2 + n / 60 }} />
+            <div className="v2-ds-mono" style={{ marginTop: 6 }}>{n}px</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="v2-ds-label">Components and states</div>
+      <div className="v2-ds-comps">
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Button</div>
+          <div className="v2-ds-row">
+            <button type="button" className="ds-btn ds-btn--primary">Primary</button>
+            <button type="button" className="ds-btn ds-btn--secondary">Secondary</button>
+            <button type="button" className="ds-btn ds-btn--ghost">Ghost</button>
+            <button type="button" className="ds-btn ds-btn--danger">Danger</button>
+            <button type="button" className="ds-btn ds-btn--disabled" disabled>Disabled</button>
+          </div>
+        </div>
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Input</div>
+          <div className="v2-ds-inputs">
+            {[
+              ["Default", "ds-in", "Type a name"],
+              ["Focus", "ds-in ds-in--focus", "Budi S"],
+              ["Error", "ds-in ds-in--error", "!!"],
+              ["Disabled", "ds-in ds-in--disabled", "Locked"],
+            ].map(([n, c, v]) => (
+              <div key={n}>
+                <div className={c}>{v}</div>
+                <div className="v2-ds-use" style={{ marginTop: 6 }}>{n}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Status badge</div>
+          <div className="v2-ds-row">
+            <span className="ds-badge ds-badge--ok">In Stock</span>
+            <span className="ds-badge ds-badge--warn">Low Stock</span>
+            <span className="ds-badge ds-badge--bad">Out of Stock</span>
+          </div>
+        </div>
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Card (KPI)</div>
+          <div className="ds-kpi">
+            <div className="ds-kpi-top"><span>Today's revenue</span><span className="ds-badge ds-badge--ok">+12.4%</span></div>
+            <div className="ds-kpi-v">Rp 12.4M</div>
+          </div>
+        </div>
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Table row</div>
+          <div className="ds-tr"><span>Es Kopi Susu</span><span>SKU-0142</span><span className="ds-badge ds-badge--ok">In Stock</span></div>
+          <div className="ds-tr"><span>Teh Botol</span><span>SKU-0218</span><span className="ds-badge ds-badge--warn">Low Stock</span></div>
+        </div>
+        <div className="v2-ds-card">
+          <div className="v2-ds-card-t">Modal</div>
+          <div className="ds-modal">
+            <div className="ds-modal-t">Delete promo?</div>
+            <div className="v2-ds-use">This cannot be undone.</div>
+            <div className="v2-ds-row" style={{ marginTop: 12, justifyContent: "flex-end" }}>
+              <button type="button" className="ds-btn ds-btn--ghost">Cancel</button>
+              <button type="button" className="ds-btn ds-btn--danger">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {ds.note && <p className="v2-ds-use" style={{ marginTop: 20 }}>{ds.note}</p>}
+    </div>
+  );
+}
+
+/* ── Reading progress bar ── */
+function ReadingProgress() {
+  const [p, setP] = React.useState(0);
+  React.useEffect(() => {
+    const f = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      setP(h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    };
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    window.addEventListener("resize", f);
+    return () => { window.removeEventListener("scroll", f); window.removeEventListener("resize", f); };
+  }, []);
+  return <div className="v2-progress" aria-hidden="true"><div style={{ transform: "scaleX(" + p + ")" }} /></div>;
+}
+
 /* ── Page: Case Study ── */
 function CaseStudyV2({ project, projects, onOpen }) {
   const stats = getSection(project, "stats");
@@ -368,9 +565,11 @@ function CaseStudyV2({ project, projects, onOpen }) {
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
   const lead = stats ? stats.items[0] : null;
+  const story = project.story || null;
 
   return (
     <div className="v2-container" style={{ paddingBottom: 48 }}>
+      <ReadingProgress />
       {/* Hero */}
       <div style={{ padding: "96px 0 0" }}>
         <h1 style={{ fontSize: "clamp(36px, 8vw, 62px)", fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 16px" }}>
@@ -389,7 +588,17 @@ function CaseStudyV2({ project, projects, onOpen }) {
         {project.coverImg
           ? <img className="v2-cs-cover" style={{ marginTop: 32, aspectRatio: "16/8" }} src={project.coverImg} alt={project.title} />
           : <div className="v2-cs-cover v2-cover-empty" style={{ marginTop: 32, aspectRatio: "16/8" }}><span>Cover image placeholder</span></div>}
-        {lead && (
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary v2-cs-demo-top" style={{ ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
+            Try it live ↗
+          </a>
+        )}
+        {project.badge ? (
+          <div className="v2-cs-banner">
+            <div className="v2-eyebrow" style={{ marginBottom: 6 }}>Result</div>
+            <div style={{ fontSize: 42, fontWeight: 800, color: "var(--v2-deep-forest)" }}>{project.badge}</div>
+          </div>
+        ) : lead && (
           <div className="v2-cs-banner">
             <div className="v2-eyebrow" style={{ marginBottom: 6 }}>Estimated impact</div>
             <div style={{ fontSize: 42, fontWeight: 800, color: "var(--v2-deep-forest)" }}>{lead.value} {lead.label}</div>
@@ -404,6 +613,13 @@ function CaseStudyV2({ project, projects, onOpen }) {
           The Context &amp; Challenge
         </h2>
 
+        {story ? (
+          <div style={{ maxWidth: 860 }}>
+            {story.context.map((t, i) => (
+              <p key={i} style={{ fontSize: i === 0 ? 21 : 18, color: i === 0 ? "var(--v2-ink)" : "var(--v2-slate)", lineHeight: 1.6, margin: "0 0 16px" }}>{t}</p>
+            ))}
+          </div>
+        ) : (
         <div className="v2-cs-two-col" style={{ padding: 0, borderTop: "none" }}>
           <div>
             <p style={{ fontSize: 18, color: "var(--v2-slate)", lineHeight: 1.6, margin: 0 }}>
@@ -424,6 +640,25 @@ function CaseStudyV2({ project, projects, onOpen }) {
             )}
           </div>
         </div>
+        )}
+
+        {story && (
+          <>
+            <div className="v2-story-meta">
+              {story.role.map((r) => (
+                <div key={r.l}><div className="v2-eyebrow">{r.l}</div><div className="v2-story-meta-v">{r.v}</div></div>
+              ))}
+            </div>
+            <div className="v2-ctx-block" style={{ marginTop: 40 }}>
+              <h3 className="v2-ctx-title">Constraints</h3>
+              <ul className="v2-ctx-menu-list">{story.constraints.map((c, i) => <li key={i}>{c}</li>)}</ul>
+            </div>
+            <div className="v2-ctx-block" style={{ marginTop: 40 }}>
+              <h3 className="v2-ctx-title">Key decisions</h3>
+              <StoryDecisions items={story.decisions} />
+            </div>
+          </>
+        )}
 
         {project.contextBreakdown && (
           <div className="v2-ctx-breakdown" style={{ marginTop: 48 }}>
@@ -432,14 +667,34 @@ function CaseStudyV2({ project, projects, onOpen }) {
         )}
       </div>
 
+      {story && (
+        <>
+          <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
+            <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 24px" }}>Design system</h2>
+            <DesignSystemV2 ds={story.designSystem} />
+          </div>
+          <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
+            <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>Results</h2>
+            <div className="v2-results">
+              {story.results.map((r, i) => (
+                <div key={i} className="v2-result">
+                  <div className="v2-result-v">{r.v}</div>
+                  <div className="v2-result-l">{r.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Outcomes & Business Impact */}
-      {impact && (
+      {impact && !story && (
         <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
           <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>
             Outcomes
           </h2>
           <p className="v2-ctx-intro" style={{ marginTop: 12, marginBottom: 0 }}>
-            Estimated impact of the design.
+            Estimated impact of the design. These figures are estimates, not measured results.
           </p>
           <div className={"v2-cs-stat-row" + (impact.items.length === 3 ? " v2-cs-stat-row--3" : "")}>
             {impact.items.map((it, i) => (
@@ -456,7 +711,7 @@ function CaseStudyV2({ project, projects, onOpen }) {
       {project.demo && (
         <div style={{ padding: "48px 0", borderTop: "1px solid var(--v2-border)", textAlign: "center" }}>
           <h3 style={{ fontSize: 28, fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 20px" }}>
-            See it in action
+            Try the live demo
           </h3>
           <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary" style={{ display: "inline-block", ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
             Try the Interactive Demo ↗
@@ -517,13 +772,16 @@ function AboutV2({ experience }) {
 
   return (
     <div className="v2-container" style={{ paddingBottom: 48 }}>
-      <div className="v2-about-preview" style={{ padding: "96px 0 64px" }}>
-        <img className="v2-about-photo" src={window.PROJECTS[0].coverImg} alt="Bob Ellson" />
+      <div className={"v2-about-preview" + (HEADSHOT ? "" : " v2-about-preview--solo")} style={{ padding: "96px 0 64px" }}>
+        {HEADSHOT && <img className="v2-about-photo" src={HEADSHOT} alt="Bob Ellson" />}
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div className="v2-eyebrow">About Me</div>
           <h1 style={{ fontSize: 47, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0, lineHeight: 1.25 }}>
             Bridging business priorities with elegant interface logic.
           </h1>
+          <p className="v2-body" style={{ margin: 0 }}>
+            Product Designer in Jakarta. 5 years taking B2B and mobile products from 0 to 1.
+          </p>
           <p className="v2-body" style={{ margin: 0 }}>
             I believe good design only matters when it solves a real problem for users and for the business. For over 5 years I have designed SaaS dashboards, mobile apps, and the design systems behind them.
           </p>
@@ -649,16 +907,17 @@ function AppV2() {
 
   React.useEffect(() => {
     const base = "Bob Ellson";
-    if (notFound) document.title = "Page not found — " + base;
-    else if (activeProject) document.title = activeProject.title + " — " + base;
-    else if (route.page === "work") document.title = "All Work — " + base;
-    else if (route.page === "about") document.title = "About, Skills & Experience — " + base;
-    else document.title = base + " — UI/UX & Product Designer";
+    if (notFound) document.title = "Page not found | " + base;
+    else if (activeProject) document.title = activeProject.title + " | " + base;
+    else if (route.page === "work") document.title = "All Work | " + base;
+    else if (route.page === "about") document.title = "About, Skills & Experience | " + base;
+    else document.title = base + " | Product Designer";
   }, [route, activeProject, notFound]);
 
   return (
     <div className="v2">
       <HeaderNavV2 route={route.page === "project" ? "work" : route.page} onNav={onNav} />
+      <div key={route.page + (route.id || "")} className="v2-page">
       {route.page === "home" && <HomeV2 projects={projects} onOpen={onOpen} onNav={onNav} />}
       {route.page === "work" && <WorkIndexV2 projects={projects} onOpen={onOpen} />}
       {route.page === "about" && <AboutV2 experience={experience} />}
@@ -666,6 +925,7 @@ function AppV2() {
         <CaseStudyV2 project={activeProject} projects={projects} onOpen={onOpen} />
       )}
       {notFound && <NotFoundV2 onNav={onNav} />}
+      </div>
       <FooterV2 />
     </div>
   );

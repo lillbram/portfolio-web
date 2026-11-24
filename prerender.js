@@ -79,8 +79,8 @@ const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const projects = loadProjects();
 
 for (const p of projects) {
-  const title = `${p.title} — Bob Ellson`;
-  const description = p.summary || p.subtitle || `${p.title} — a case study by Bob Ellson.`;
+  const title = `${p.title} | Bob Ellson`;
+  const description = p.summary || p.subtitle || `${p.title}. A case study by Bob Ellson.`;
   const canonicalUrl = `${SITE}/project/${p.id}/`;
   const ogImage = p.coverImg ? `${SITE}/${p.coverImg}` : `${SITE}/og-cover.jpg`;
   const html = buildHead(indexHtml, { title, description, canonicalUrl, ogImage });
@@ -90,8 +90,8 @@ for (const p of projects) {
 writeShell(
   "work",
   buildHead(indexHtml, {
-    title: "All Work — Bob Ellson",
-    description: "Every project by Bob Ellson, Product Designer — UI/UX, SaaS dashboards, mobile apps, and branding.",
+    title: "All Work | Bob Ellson",
+    description: "Every project by Bob Ellson, Product Designer. B2B systems, design systems and mobile apps.",
     canonicalUrl: `${SITE}/work/`,
     ogImage: `${SITE}/og-cover.jpg`,
   })
@@ -100,8 +100,8 @@ writeShell(
 writeShell(
   "about",
   buildHead(indexHtml, {
-    title: "About, Skills & Experience — Bob Ellson",
-    description: "About Bob Ellson, Product Designer: experience, skills, and the tools behind his UI/UX, SaaS, and mobile app work.",
+    title: "About, Skills & Experience | Bob Ellson",
+    description: "About Bob Ellson, Product Designer: experience, skills, and the tools behind his B2B systems, design systems, and mobile app work.",
     canonicalUrl: `${SITE}/about/`,
     ogImage: `${SITE}/og-cover.jpg`,
   })
@@ -112,7 +112,7 @@ writeShell(
 fs.writeFileSync(
   path.join(root, "404.html"),
   buildHead(indexHtml, {
-    title: "Page not found — Bob Ellson",
+    title: "Page not found | Bob Ellson",
     description: "This page does not exist.",
     canonicalUrl: `${SITE}/`,
     ogImage: `${SITE}/og-cover.jpg`,

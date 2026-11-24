@@ -4,7 +4,8 @@ const PROJECTS = [
     id: "pos",
     kind: "Real Project",
     title: "Point of Sales, Multi Store Order Management System",
-    subtitle: "Enterprise dashboard · Multi-store chain management",
+    subtitle: "Solo-designed POS and loyalty platform, live in 10+ Kalbe partner stores.",
+    badge: "Live in 10+ stores",
     chips: ["Dashboard", "SaaS"],
     platforms: ["Desktop App", "Mobile App", "SaaS"],
     role: "Product Designer",
@@ -22,7 +23,75 @@ const PROJECTS = [
     accent: "#3D55CC",
     demo: "https://lillbram.github.io/pos-demo/",
     summary:
-      "A unified POS and operational intelligence platform for multi-store restaurant chains. Reduced order time 7x, eliminated 90% of errors, and enabled same-day financial decisions.",
+      "A POS and loyalty platform for Kalbe Group's partner stores. I designed it solo from zero to launch, including the design system. It runs in 10+ partner stores with 1,000+ loyal customers.",
+    story: {
+      context: [
+        "A POS and loyalty platform for Kalbe Group's partner stores. I designed it solo from zero to launch, including the design system, and it now runs in 10+ partner stores with 1,000+ loyal customers.",
+        "Before it, each partner store ran on its own. Kalbe had no shared view of sales, customers or stock across stores, and staff typed most inventory data by hand. The challenge was not more features. It was one simple system that store staff could use without training, while giving Kalbe the data it needed.",
+      ],
+      role: [
+        { l: "Role", v: "Solo product designer" },
+        { l: "Team", v: "1 PM, 4 engineers" },
+        { l: "Timeline", v: "12 weeks, zero to launch" },
+      ],
+      constraints: [
+        "Non-technical store staff with no time for training",
+        "Multiple outlets, each with its own routine",
+        "Kalbe needed shared sales, customer and stock data",
+        "Had to connect to KPoin loyalty",
+      ],
+      // TODO (Bob): add one real "tried X, users struggled, changed to Y" story here.
+      decisions: [
+        {
+          title: "One-screen ordering",
+          chose: "Product, customer, promo and payment on a single order screen.",
+          rejected: "A multi-step checkout flow.",
+          why: "Cashiers work at speed with a queue in front of them. Every extra step costs time and trains staff to skip things like attaching a customer.",
+          result: "Staff build and close an order without leaving the screen. Customers get attached to orders, which feeds KPoin loyalty.",
+        },
+        {
+          title: "Mobile cashier app",
+          chose: "A phone version of the order flow for cashiers.",
+          rejected: "Fixed terminals only.",
+          why: "Partner stores are small and staff move around the shop. A phone lets them take an order where the customer is.",
+          result: "Cashiers can process transactions, apply promos and look up loyalty customers from a phone.",
+        },
+        {
+          title: "Inventory redesign",
+          chose: "Fewer free-text fields, with structured inputs and clear stock states.",
+          rejected: "Keeping the old manual entry and adding validation on top.",
+          why: "Most inventory data was typed by hand, and that was where mistakes came from.",
+          result: "40% fewer manual input errors after the redesign.",
+        },
+      ],
+      results: [
+        { v: "10+", l: "partner stores live" },
+        { v: "1,000+", l: "loyal customers on the platform" },
+        { v: "1,000+", l: "loyalty sign-ups from one in-store event" },
+        { v: "40%", l: "fewer manual input errors after the inventory redesign" },
+        { v: "300,000+", l: "customer profiles flowing through the POS data layer" },
+      ],
+      designSystem: {
+        intro: "I built the POS design system from scratch, as the only designer. Tokens and components were made to be reused, and they carried over from the POS to other Kalbe products. I did the same at Lemondial, where I was also the sole designer.",
+        colors: [
+          { hex: "#3D55CC", name: "POS Blue", use: "CTA, active states, links" },
+          { hex: "#10B981", name: "Success", use: "In stock, profitable" },
+          { hex: "#F59E0B", name: "Warning", use: "Low stock, at risk" },
+          { hex: "#EF4444", name: "Alert Red", use: "Out of stock, loss" },
+          { hex: "#F8F6F1", name: "Warm White", use: "Page background" },
+          { hex: "#0A0A0A", name: "Near Black", use: "Primary text" },
+        ],
+        type: [
+          { size: 32, weight: 700, label: "Display", use: "Modal and hero titles" },
+          { size: 24, weight: 600, label: "Heading", use: "Page sections" },
+          { size: 18, weight: 600, label: "Subheading", use: "Cards and groups" },
+          { size: 14, weight: 400, label: "Body", use: "All content" },
+          { size: 11, weight: 600, label: "Label", use: "Form labels, uppercase" },
+        ],
+        spacing: [4, 8, 12, 16, 24, 48],
+        note: "Blue is the primary color because it is Kalbe's brand color.",
+      },
+    },
     body: [],
     contextBreakdown: [
       {
@@ -54,12 +123,6 @@ const PROJECTS = [
         img: "pos-site-construction-ia.webp",
       },
       {
-        type: "narrative",
-        title: "Design Decision",
-        body: "The interface uses blue as its primary color throughout, Kalbe's brand identity, reinforcing that this is a trusted, internal company system built specifically for their operations.",
-        img: "pos-feature-design-decision.webp",
-      },
-      {
         type: "feature",
         title: "Order Management",
         img: "pos-feature-order-management.webp",
@@ -78,7 +141,7 @@ const PROJECTS = [
           "pos-feature-customer-search.webp",
           "pos-feature-customer-behavior.webp",
         ],
-        body: "This feature helps stores understand their customers by managing their contact info, points, and behavior, all connected to KPoin loyalty. Staff can look up a customer right from the order screen, and dig into a full behavior analytics view showing transaction history, average order value, and top products purchased.",
+        body: "POS data flows into KPoin loyalty. Every transaction updates a customer's points and history, and that history feeds store insights. Staff look up a customer from the order screen. Owners see transaction history, average order value and top products per customer.",
       },
       {
         type: "feature",
@@ -106,105 +169,6 @@ const PROJECTS = [
       },
     ],
     sections: [
-      {
-        type: "heading",
-        label: "01, Outcome",
-        title: "Outcome Summary",
-      },
-      {
-        type: "stats",
-        items: [
-          {
-            value: "3×",
-            label: "Faster Orders",
-            sub: "about 15 min → 5 min",
-            color: "#3D55CC",
-          },
-          {
-            value: "60%",
-            label: "Fewer Errors",
-            sub: "less manual entry",
-            color: "#10B981",
-          },
-          {
-            value: "35%",
-            label: "Less Waste",
-            sub: "less expired stock",
-            color: "#F59E0B",
-          },
-          {
-            value: "8%",
-            label: "Better Retention",
-            sub: "68% → 76%",
-            color: "#8B5CF6",
-          },
-        ],
-      },
-      {
-        type: "heading",
-        label: "02, Context",
-        title: "The Problem",
-      },
-      {
-        type: "text",
-        content:
-          "Multi-store restaurant chains were operating as silos. Each location ran its own POS, inventory, and financials, no cross-location visibility, 10-15% inventory waste, and P&L only visible at month-end. The challenge wasn't building more features, it was eliminating friction at every step of the operation.",
-      },
-      {
-        type: "demo-cta",
-        url: "https://lillbram.github.io/pos-demo/",
-        label: "Explore Live Demo",
-        note: "Full system with real demo data, no login required",
-      },
-      {
-        type: "heading",
-        label: "03, Research",
-        title: "The Problems",
-      },
-      {
-        type: "problems",
-        items: [
-          {
-            num: "01",
-            title: "Fragmented Data",
-            pain: "Each store operates as an independent silo with zero cross-location visibility",
-            impact:
-              "Strategic decisions delayed. Local optimization actively hurts company-wide profitability.",
-            severity: "high",
-          },
-          {
-            num: "02",
-            title: "Slow Order Processing",
-            pain: "Manual 7-step entry averages 15-20 minutes per order with 8-12% error rate",
-            impact:
-              "Customer frustration. Revenue loss at peak hours. Staff overwhelmed with rework.",
-            severity: "high",
-          },
-          {
-            num: "03",
-            title: "No Financial Visibility",
-            pain: "P&L reports only appear at month-end, 35+ days after transactions occur",
-            impact:
-              "Reactive decisions only. Preventable losses discovered far too late to fix.",
-            severity: "high",
-          },
-          {
-            num: "04",
-            title: "Scattered Customer Data",
-            pain: "VIP customers not recognized across locations. History siloed per store.",
-            impact:
-              "Lost upsell opportunities. 32% churn. Personalization impossible.",
-            severity: "medium",
-          },
-          {
-            num: "05",
-            title: "Inventory Chaos",
-            pain: "One store overstocked while another runs out. Manual ordering: 90 min/week.",
-            impact: "8-12% stockout rate. Unnecessary supply chain costs.",
-            severity: "medium",
-          },
-        ],
-      },
       {
         type: "heading",
         label: "04, Key Screens",
@@ -359,95 +323,6 @@ const PROJECTS = [
           },
         ],
       },
-      {
-        type: "heading",
-        label: "05, Supporting Decisions",
-        title: "Key Design Decisions",
-      },
-      {
-        type: "comparison",
-        rows: [
-          {
-            metric: "Order processing time",
-            before: "15-20 min",
-            after: "2-3 min",
-            tag: "7× faster",
-          },
-          {
-            metric: "Data entry error rate",
-            before: "8-12%",
-            after: "<1%",
-            tag: "90% fewer",
-          },
-          {
-            metric: "P&L visibility",
-            before: "35 days",
-            after: "Real-time",
-            tag: "Instant",
-          },
-          {
-            metric: "Stock Expired Wasted",
-            before: "10-15%",
-            after: "2-3%",
-            tag: "75% less",
-          },
-          {
-            metric: "Staff time on data entry",
-            before: "60% of shift",
-            after: "10% of shift",
-            tag: "50 min/day saved",
-          },
-          {
-            metric: "Customer retention",
-            before: "68%",
-            after: "84%",
-            tag: "+16 pts",
-          },
-        ],
-      },
-      {
-        type: "decisions",
-        items: [
-          {
-            num: "D1",
-            title: "Two-Role System",
-            why: "Cashiers and managers have completely different operational needs",
-            how: "Cashier sees: Orders only. Admin sees: Full reports, finance, staff, config.",
-            result: "40% less navigation, near-zero misconfiguration incidents",
-          },
-          {
-            num: "D2",
-            title: "Color-Coded Status",
-            why: "Reading text labels in a busy restaurant environment takes too long",
-            how: "Green = OK. Yellow = Monitor. Red = Act now. Applied across inventory, finance, customers.",
-            result:
-              "System state understood in under 1 second, no reading required",
-          },
-          {
-            num: "D3",
-            title: "Real-Time Everywhere",
-            why: "Batch processing creates lag, distrust, and fatally delayed decisions",
-            how: "Every change updates instantly. No Save button. No confirmation delays anywhere.",
-            result:
-              "90% fewer errors, same-day financial decision-making enabled",
-          },
-          {
-            num: "D4",
-            title: "Multi-Store by Default",
-            why: "Local optimization often silently hurts company-wide performance",
-            how: "Inventory and finance default to all-stores view. Drill-down available.",
-            result:
-              "Strategic thinking replaced local tunnel vision across all managers",
-          },
-          {
-            num: "D5",
-            title: "Promos in Order Flow",
-            why: "A separate promo module adds steps and kills compliance",
-            how: "Best promo auto-applies during checkout. One tap to change or override.",
-            result: "Faster checkout, higher compliance, cleaner promo data",
-          },
-        ],
-      },
       { type: "ia" },
       {
         type: "heading",
@@ -455,52 +330,14 @@ const PROJECTS = [
         title: "The Design System",
       },
       { type: "design-system" },
-      {
-        type: "heading",
-        label: "07, Results",
-        title: "Measurable Results",
-      },
-      {
-        type: "impact",
-        items: [
-          {
-            label: "Order Time",
-            before: 15,
-            after: 5,
-            unit: "min",
-            tag: "3× faster",
-          },
-          {
-            label: "Error Rate",
-            before: 10,
-            after: 4,
-            unit: "%",
-            tag: "60% fewer",
-          },
-          {
-            label: "Expired Stock Waste",
-            before: 12,
-            after: 8,
-            unit: "%",
-            tag: "a third less",
-          },
-          {
-            label: "Customer Retention",
-            before: 68,
-            after: 76,
-            unit: "%",
-            tag: "+8 pts",
-            higher_is_better: true,
-          },
-        ],
-      },
     ],
   },
   {
     id: "career-solution",
     kind: "Real Project",
     title: "Career Solution, Mobile Job Platform",
-    subtitle: "Mobile PWA · Job search & career development",
+    subtitle: "Onboarding to apply flow behind 1,200 placements in 3 months.",
+    badge: "1,200 placements in 3 months",
     chips: ["Mobile App", "PWA"],
     role: "Product Designer",
     year: "2022",
@@ -979,7 +816,7 @@ const PROJECTS = [
     id: "skillbooster",
     kind: "Real Project",
     title: "Skillboost, E-Learning Mobile Platform",
-    subtitle: "Mobile PWA · Online courses & seminars",
+    subtitle: "Closing the gap between a jobseeker's skills and the job they want.",
     chips: ["Mobile App", "PWA"],
     platforms: ["Mobile App", "PWA"],
     role: "Lead Product Designer",
@@ -1496,7 +1333,7 @@ const PROJECTS = [
     id: "did-you-eat",
     kind: "Real Project",
     title: "Did You Eat, Meal Tracking App",
-    subtitle: "Mobile PWA · Meal logging & eating habits",
+    subtitle: "Reframed meal tracking around feelings, not calories.",
     chips: ["Mobile App", "PWA"],
     role: "Lead Product Designer",
     year: "2025",
@@ -1964,7 +1801,7 @@ const PROJECTS = [
     hidden: true,
     kind: "Real Project",
     title: "PawSuite, Multi-Role Pet Grooming SaaS",
-    subtitle: "SaaS platform · Grooming salon operations",
+    subtitle: "One system for the front desk, the groomer and the pet owner.",
     chips: ["Dashboard", "SaaS"],
     role: "Product Designer",
     year: "2026",
@@ -2367,7 +2204,8 @@ const PROJECTS = [
     id: "prove-fit",
     kind: "Real Project",
     title: "Prove Fit, Fitness Class Booking App",
-    subtitle: "Mobile App · Fitness class booking",
+    subtitle: "Class booking with QR check-in, ~450 monthly sign-ups in 5 months.",
+    badge: "~450 monthly sign-ups in 5 months",
     chips: ["Mobile App"],
     role: "Product Designer",
     year: "2020 to 2021",
@@ -2527,22 +2365,22 @@ const EXPERIENCE = [
   {
     co: "Cakra Radha Mustika (Kalbe)",
     role: "Product Designer",
-    dates: "April 2023, Now",
+    dates: "Mar 2023 – Present",
   },
   {
     co: "Lakuemas Indonesia",
     role: "Product Manager",
-    dates: "Aug 2022, Mar 2023",
+    dates: "Aug 2022 – Mar 2023",
   },
   {
-    co: "Lemondial Career.",
+    co: "Lemondial Career",
     role: "Product Designer",
-    dates: "Jun 2021 - Jul 2022",
+    dates: "Jun 2021 – Jul 2022",
   },
   {
     co: "Prove Fit Indonesia",
     role: "Product Designer",
-    dates: "Feb 2020 - May 2021",
+    dates: "Feb 2020 – May 2021",
   },
 ];
 
