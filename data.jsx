@@ -1249,6 +1249,7 @@ const PROJECTS = [
   },
   {
     id: "did-you-eat",
+    earlier: true, // listed under "Earlier consumer work" on the Work page
     kind: "Real Project",
     title: "Did You Eat, Meal Tracking App",
     subtitle: "Reframed meal tracking around feelings, not calories.",
@@ -1844,6 +1845,7 @@ const PROJECTS = [
   },
   {
     id: "prove-fit",
+    earlier: true,
     kind: "Real Project",
     title: "Prove Fit, Fitness Class Booking App",
     subtitle: "Class booking with QR check-in, averaging 450 monthly class registrations within 5 months of launch.",

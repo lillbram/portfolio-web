@@ -267,6 +267,10 @@ function WorkIndexV2({ projects, onOpen }) {
   const cats = ["All", ...Array.from(new Set(projects.map(categoryFor)))];
   const [filter, setFilter] = React.useState("All");
   const filtered = filter === "All" ? projects : projects.filter((p) => categoryFor(p) === filter);
+  // Order within each group follows PROJECTS in data.jsx.
+  const main = filtered.filter((p) => !p.earlier);
+  const earlier = filtered.filter((p) => p.earlier);
+  const cards = (list) => list.map((p) => <WorkCardV2 key={p.id} project={p} onOpen={onOpen} />);
   return (
     <div className="v2-container" style={{ paddingBottom: 96 }}>
       <div style={{ padding: "96px 0 0" }}>
@@ -282,9 +286,13 @@ function WorkIndexV2({ projects, onOpen }) {
           </button>
         ))}
       </div>
-      <div className="v2-work-grid">
-        {filtered.map((p) => <WorkCardV2 key={p.id} project={p} onOpen={onOpen} />)}
-      </div>
+      {main.length > 0 && <div className="v2-work-grid v2-work-grid--2">{cards(main)}</div>}
+      {earlier.length > 0 && (
+        <>
+          <h2 className={"v2-work-group" + (main.length > 0 ? " v2-work-group--after" : "")}>Earlier consumer work</h2>
+          <div className="v2-work-grid">{cards(earlier)}</div>
+        </>
+      )}
     </div>
   );
 }
