@@ -40,6 +40,41 @@ const PROJECTS = [
         "Kalbe needed shared sales, customer and stock data",
         "Had to connect to KPoin loyalty",
       ],
+      // `draft: true` blocks show only on localhost. When one is filled in with
+      // real details, delete its `draft` and `todo` lines to publish it.
+      pm: [
+        {
+          type: "narrative",
+          title: "Success Metrics",
+          draft: true,
+          todo: ["The metrics you set before building, each with its target and how you tracked it. Only ones agreed up front."],
+        },
+        {
+          type: "flow",
+          title: "Release Roadmap",
+          draft: true,
+          flow: [
+            [{ t: "MVP", d: "What shipped?" }],
+            [{ t: "Loyalty", d: "What shipped?" }],
+            [{ t: "Analytics", d: "What shipped?" }],
+          ],
+          todo: ["What shipped in each release, and why in that order"],
+        },
+        {
+          type: "narrative",
+          title: "User Stories",
+          draft: true,
+          todo: ["Two or three stories: As a (role), I want (action), so that (outcome)", "Acceptance criteria for each"],
+        },
+        {
+          type: "matrix",
+          title: "Roles and Permissions",
+          draft: true,
+          roles: ["Owner", "Outlet Manager", "Cashier"],
+          rows: ["Take orders", "Manage products and stock", "Set discounts and promos", "Manage staff", "Manage outlets", "View reports", "View finance"].map((task) => ({ task, access: ["?", "?", "?"] })),
+          todo: ["Replace each ? with what that role can really do"],
+        },
+      ],
       // TODO (Bob): add one real "tried X, users struggled, changed to Y" story here.
       decisions: [
         {
@@ -144,6 +179,16 @@ const PROJECTS = [
         body: "POS data flows into KPoin loyalty. Every transaction updates a customer's points and history, and that history feeds store insights. Staff look up a customer from the order screen. Owners see transaction history, average order value and top products per customer.",
       },
       {
+        type: "flow",
+        title: "POS to CRM to KPoin Data Flow",
+        body: "Each transaction on the POS feeds the customer's profile and loyalty points.",
+        flow: [
+          [{ t: "POS", d: "Cashier attaches the customer to the order" }],
+          [{ t: "CRM", d: "Customer profile enriched with real-time transaction history" }],
+          [{ t: "KPoin loyalty", d: "Points and loyalty history updated" }],
+        ],
+      },
+      {
         type: "feature",
         title: "Outlet & Staff Management",
         imgs: [
@@ -166,6 +211,12 @@ const PROJECTS = [
         title: "Dashboard & Analytics",
         img: "pos-feature-dashboard-analytics.webp",
         body: "This is an executive summary and analytics view of how the business is performing through the POS, revenue, orders, active outlets, and average basket size at a glance, plus sales contribution by outlet and revenue by category. It keeps the store owner updated on the business while it's still running, without having to dig through reports.",
+      },
+      {
+        type: "narrative",
+        title: "Rollout to Partner Stores",
+        draft: true,
+        todo: ["How the 10+ stores were brought on: order, timing, staff onboarding and what went wrong"],
       },
     ],
     sections: [

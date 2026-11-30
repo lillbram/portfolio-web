@@ -300,8 +300,64 @@ function DummyImage({ label }) {
   );
 }
 
+// Unfinished sections (`draft: true` in data.jsx) show on localhost only, so
+// placeholders can never reach the live site.
+const SHOW_DRAFTS = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+/* Visible marker for details that still have to be written. */
+function TodoBox({ items }) {
+  return (
+    <div className="v2-todo">
+      <div className="v2-todo-t">Placeholder, to be added</div>
+      <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>
+    </div>
+  );
+}
+
+/* Left-to-right (top-to-bottom on phones) boxes joined by arrows. */
+function FlowDiagram({ columns }) {
+  return (
+    <div className="v2-flow">
+      {columns.map((col, c) => (
+        <React.Fragment key={c}>
+          {c > 0 && <div className="v2-flow-arrow" aria-hidden="true">→</div>}
+          <div className="v2-flow-col">
+            {col.map((node) => (
+              <div key={node.t} className="v2-flow-node">
+                <div className="v2-flow-t">{node.t}</div>
+                <div className="v2-flow-d">{node.d}</div>
+              </div>
+            ))}
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
 /* ── Context & Challenge breakdown blocks ── */
 function ContextBlock({ block, project }) {
+  if (block.draft && !SHOW_DRAFTS) return null;
+  if (block.type === "matrix") {
+    return (
+      <div className="v2-ctx-block">
+        <h3 className="v2-ctx-title">{block.title}</h3>
+        <div className="v2-matrix">
+          <table>
+            <thead>
+              <tr><th scope="col">Task</th>{block.roles.map((r) => <th key={r} scope="col">{r}</th>)}</tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row.task}><th scope="row">{row.task}</th>{row.access.map((a, i) => <td key={i}>{a}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {block.todo && <TodoBox items={block.todo} />}
+      </div>
+    );
+  }
   if (block.type === "problem-list") {
     return (
       <div className="v2-ctx-block">
@@ -368,12 +424,23 @@ function ContextBlock({ block, project }) {
       </div>
     );
   }
+  if (block.type === "flow") {
+    return (
+      <div className="v2-ctx-block">
+        <h3 className="v2-ctx-title">{block.title}</h3>
+        {block.body && <p className="v2-ctx-body">{block.body}</p>}
+        <FlowDiagram columns={block.flow} />
+        {block.todo && <TodoBox items={block.todo} />}
+      </div>
+    );
+  }
   // narrative
   const galleryClass = "v2-cs-gallery" + (block.bareImgs ? " v2-cs-gallery--bare" : "");
   return (
     <div className="v2-ctx-block">
       <h3 className="v2-ctx-title">{block.title}</h3>
-      <p className="v2-ctx-body">{block.body}</p>
+      {block.body && <p className="v2-ctx-body">{block.body}</p>}
+      {block.todo && <TodoBox items={block.todo} />}
       {block.demoNote && project.demo && (
         <>
           <p className="v2-ctx-body" style={{ marginTop: 16 }}>{block.demoNote}</p>
@@ -584,6 +651,7 @@ function CaseStudyV2({ project, projects, onOpen }) {
   const estimates = impact ? impact.items.filter((it) => it.note) : [];
   const results = project.results || [];
   const story = project.story || null;
+  const pmBlocks = ((story && story.pm) || []).filter((b) => SHOW_DRAFTS || !b.draft);
 
   return (
     <div className="v2-container" style={{ paddingBottom: 48 }}>
@@ -668,14 +736,23 @@ function CaseStudyV2({ project, projects, onOpen }) {
                 <div key={r.l}><div className="v2-eyebrow">{r.l}</div><div className="v2-story-meta-v">{r.v}</div></div>
               ))}
             </div>
-            <div className="v2-ctx-block" style={{ marginTop: 40 }}>
-              <h3 className="v2-ctx-title">Constraints</h3>
-              <ul className="v2-ctx-menu-list">{story.constraints.map((c, i) => <li key={i}>{c}</li>)}</ul>
-            </div>
-            <div className="v2-ctx-block" style={{ marginTop: 40 }}>
-              <h3 className="v2-ctx-title">Key decisions</h3>
-              <StoryDecisions items={story.decisions} />
-            </div>
+            {story.constraints && (
+              <div className="v2-ctx-block" style={{ marginTop: 40 }}>
+                <h3 className="v2-ctx-title">Constraints</h3>
+                <ul className="v2-ctx-menu-list">{story.constraints.map((c, i) => <li key={i}>{c}</li>)}</ul>
+              </div>
+            )}
+            {pmBlocks.length > 0 && (
+              <div className="v2-ctx-breakdown" style={{ marginTop: 40 }}>
+                {pmBlocks.map((block, i) => <ContextBlock key={i} block={block} project={project} />)}
+              </div>
+            )}
+            {story.decisions && (
+              <div className="v2-ctx-block" style={{ marginTop: 40 }}>
+                <h3 className="v2-ctx-title">Key decisions</h3>
+                <StoryDecisions items={story.decisions} />
+              </div>
+            )}
           </>
         )}
 
@@ -688,10 +765,12 @@ function CaseStudyV2({ project, projects, onOpen }) {
 
       {story && (
         <>
-          <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
-            <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 24px" }}>Design system</h2>
-            <DesignSystemV2 ds={story.designSystem} />
-          </div>
+          {story.designSystem && (
+            <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
+              <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 24px" }}>Design system</h2>
+              <DesignSystemV2 ds={story.designSystem} />
+            </div>
+          )}
           <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
             <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>Results</h2>
             <ResultsGrid items={story.results} />
