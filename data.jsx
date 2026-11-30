@@ -12,6 +12,7 @@ const PROJECTS = [
     year: "2023-2024",
     duration: "12 weeks",
     team: "Me (design and PM), 4 engineers",
+    myRole: "Owned product management and design, including the end-to-end UX, UI and design system. Worked with 4 engineers.",
     cover: "dashboard",
     coverImg: "cover.jpeg",
     projectInfo: [
@@ -28,11 +29,6 @@ const PROJECTS = [
       context: [
         "A POS and loyalty platform for Kalbe Group's partner stores. I designed it solo from zero to launch, including the design system, and it now runs in 10+ partner stores with 1,000+ loyal customers.",
         "Before it, each partner store ran on its own. Kalbe had no shared view of sales, customers or stock across stores, and staff typed most inventory data by hand. The challenge was not more features. It was one simple system that store staff could use without training, while giving Kalbe the data it needed.",
-      ],
-      role: [
-        { l: "Role", v: "Product Designer / Manager, mostly design" },
-        { l: "Team", v: "Me (design and PM), 4 engineers" },
-        { l: "Timeline", v: "12 weeks, zero to launch" },
       ],
       constraints: [
         "Non-technical store staff with no time for training",
@@ -399,6 +395,7 @@ const PROJECTS = [
     year: "2021 to 2022",
     duration: "8 weeks job app, 6 weeks learning app",
     team: "1 designer, 2 engineers, 1 PM",
+    myRole: "Owned design for both apps, from information architecture and user flows to UI, with ownership over core product decisions as a founding team member. Worked with 2 engineers and 1 PM.",
     cover: "career",
     coverImg: "career-solution-cover.webp",
     heroImg: "career-home.webp",
@@ -430,7 +427,7 @@ const PROJECTS = [
       },
       {
         type: "narrative",
-        title: "My Role",
+        title: "How I Worked",
         body: "As a founding team member I influenced product vision, design direction and UX strategy, with ownership over core product decisions. I owned the design lifecycle from concept sketches to post-launch iteration, ran design sprints with an MVP-first approach, and defined the information architecture, user flows and interface patterns for both apps.",
       },
       {
@@ -1258,6 +1255,7 @@ const PROJECTS = [
     year: "2020 to 2021",
     duration: "4 weeks",
     team: "1 designer, 1 engineer, 1 PM",
+    myRole: "Owned the design, including reframing the core question from how much you ate to how eating made you feel. Worked with 1 engineer and 1 PM.",
     cover: "food",
     coverImg: "did-you-eat-cover.webp",
     heroImg: "dye-home.webp",
@@ -1858,6 +1856,7 @@ const PROJECTS = [
     year: "2020 to 2021",
     duration: "9 weeks",
     team: "1 designer, 3 engineers, 1 PM",
+    myRole: "Owned all design end to end as the only designer, including class discovery and enrollment flows. Worked with 3 engineers and 1 PM.",
     cover: "fitness",
     coverImg: "prove-fit-cover.webp",
     projectInfo: [

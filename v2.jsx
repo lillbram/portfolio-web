@@ -670,6 +670,8 @@ function CaseStudyV2({ project, projects, onOpen }) {
   const demos = project.demos || (project.demo ? [{ url: project.demo }] : []);
   const demoStyle = { ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) };
   const story = project.story || null;
+  // The "My role" box already names the team, so the meta line leaves it out.
+  const teamLine = [!project.myRole && project.team, project.duration].filter(Boolean).join(" · ");
   const pmBlocks = ((story && story.pm) || []).filter((b) => SHOW_DRAFTS || !b.draft);
 
   return (
@@ -687,9 +689,15 @@ function CaseStudyV2({ project, projects, onOpen }) {
         )}
         <div className="v2-cs-hero-meta">
           <span>{project.role}</span>
-          {(project.team || project.duration) && <span>·</span>}
-          {(project.team || project.duration) && <span>{[project.team, project.duration].filter(Boolean).join(" · ")}</span>}
+          {teamLine && <span>·</span>}
+          {teamLine && <span>{teamLine}</span>}
         </div>
+        {project.myRole && (
+          <div className="v2-myrole">
+            <div className="v2-eyebrow v2-myrole-t">My role</div>
+            <p>{project.myRole}</p>
+          </div>
+        )}
         {project.coverImg
           ? <img className="v2-cs-cover" style={{ marginTop: 32, aspectRatio: "16/8" }} src={project.coverImg} alt={project.title} />
           : <div className="v2-cs-cover v2-cover-empty" style={{ marginTop: 32, aspectRatio: "16/8" }}><span>Cover image placeholder</span></div>}
@@ -754,11 +762,6 @@ function CaseStudyV2({ project, projects, onOpen }) {
 
         {story && (
           <>
-            <div className="v2-story-meta">
-              {story.role.map((r) => (
-                <div key={r.l}><div className="v2-eyebrow">{r.l}</div><div className="v2-story-meta-v">{r.v}</div></div>
-              ))}
-            </div>
             {story.constraints && (
               <div className="v2-ctx-block" style={{ marginTop: 40 }}>
                 <h3 className="v2-ctx-title">Constraints</h3>
