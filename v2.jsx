@@ -92,7 +92,7 @@ function FooterV2() {
             Let's build products that users love and businesses need.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--v2-mist)", margin: 0 }}>
-            Open to Product Designer roles and freelance projects. Based in Jakarta, Indonesia (UTC+7). Open to remote, worldwide.
+            Open to Product Manager, Product Designer and Product Owner roles, and freelance projects. Based in Jakarta, Indonesia (UTC+7). Open to remote, worldwide.
           </p>
         </div>
         <div className="v2-footer-contact" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -166,7 +166,7 @@ function HomeV2({ projects, onOpen, onNav }) {
       <div className="v2-hero">
         <div className="v2-hero-copy">
           <div className="v2-hero-kicker">Hi, I'm Bob Ellson</div>
-          <h1 className="v2-hero-title">Product Designer for complex B2B systems.</h1>
+          <h1 className="v2-hero-title">Product Designer &amp; Product Manager for B2B POS and CRM systems.</h1>
           <p className="v2-hero-sub">
             I built 2 design systems and a POS from zero to launch, and I prototype in real code.
           </p>
@@ -234,10 +234,10 @@ function HomeV2({ projects, onOpen, onNav }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div className="v2-eyebrow">Hello, I'm Bob</div>
           <h2 style={{ fontSize: 47, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0, lineHeight: 1.25 }}>
-            Product Designer in Jakarta.
+            Product Designer &amp; Product Manager in Jakarta.
           </h2>
           <p className="v2-body" style={{ margin: 0 }}>
-            6+ years taking B2B and mobile products from 0 to 1.
+            6+ years taking B2B and mobile products from 0 to 1, including product management at Kalbe and Lakuemas.
           </p>
           <a href="/about/" className="v2-btn-primary" style={{ alignSelf: "flex-start" }} onClick={(e) => onNav(e, "/about/")}>More about me &amp; resume →</a>
         </div>
@@ -250,7 +250,7 @@ function HomeV2({ projects, onOpen, onNav }) {
               Have a project in mind?
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: "var(--v2-slate)", margin: 0 }}>
-              I'm open to Product Designer roles and freelance projects.
+              I'm open to Product Manager, Product Designer and Product Owner roles, and freelance projects.
             </p>
             <a href="mailto:abrahambobellson@gmail.com" className="v2-btn-primary" style={{ alignSelf: "flex-start" }}>
               Email me
@@ -780,7 +780,10 @@ function AboutV2({ experience }) {
     { title: "AI Assisted Workflow", desc: "Using AI to speed up research synthesis, writing, and exploration, while keeping judgment and taste in human hands." },
     { title: "Product Strategy", desc: "Working with the team to decide what gets built first by weighing user value against effort." },
   ];
-  const tools = ["Figma", "Jira", "Notion", "Miro", "Github", "Claude Code", "Gemini", "Codex"];
+  const productAnalysis = ["Roadmapping and prioritization", "Backlog and user stories", "Requirements and process mapping", "SQL and data analysis", "A/B testing"];
+  const tools = ["Figma", "Jira", "SQL", "SQL Server", "DBeaver", "Google Analytics", "Notion", "Miro", "Github", "Claude Code", "Gemini", "Codex"];
+  // Tools with a file in tool-logos/. The rest show as text-only chips.
+  const toolLogos = ["Figma", "Jira", "Notion", "Miro", "Github", "Claude Code", "Gemini", "Codex"];
 
   return (
     <div className="v2-container" style={{ paddingBottom: 48 }}>
@@ -792,7 +795,10 @@ function AboutV2({ experience }) {
             Bridging business priorities with elegant interface logic.
           </h1>
           <p className="v2-body" style={{ margin: 0 }}>
-            Product Designer in Jakarta. 6+ years taking B2B and mobile products from 0 to 1.
+            Product Designer &amp; Product Manager in Jakarta. 6+ years taking B2B and mobile products from 0 to 1.
+          </p>
+          <p className="v2-body" style={{ margin: 0 }}>
+            At Kalbe Group I work as Product Designer / Manager on POS and CRM systems. Before that, as Junior Product Manager at Lakuemas, I launched a subscription program for a digital gold platform that made IDR 300 million in revenue in its first month.
           </p>
           <p className="v2-body" style={{ margin: 0 }}>
             I believe good design only matters when it solves a real problem for users and for the business. For 6+ years I have designed SaaS dashboards, mobile apps, and the design systems behind them.
@@ -819,6 +825,12 @@ function AboutV2({ experience }) {
 
       <div id="skills" style={{ padding: "48px 0" }}>
         <h2 className="v2-h2" style={{ marginBottom: 32 }}>Skills &amp; Expertise</h2>
+        <div style={{ marginBottom: 48 }}>
+          <div className="v2-skills-col-title">Product &amp; Analysis</div>
+          <div className="v2-tools-row">
+            {productAnalysis.map((s) => <span key={s} className="v2-tool-chip">{s}</span>)}
+          </div>
+        </div>
         <div className="v2-skills-grid">
           <div>
             <div className="v2-skills-col-title">Design &amp; Craft</div>
@@ -852,7 +864,7 @@ function AboutV2({ experience }) {
         <div className="v2-tools-row">
           {tools.map((t) => (
             <span key={t} className="v2-tool-chip">
-              <img src={"tool-logos/" + t.toLowerCase().replace(/ /g, "-") + ".svg?v=2"} alt="" width="20" height="20" />
+              {toolLogos.includes(t) && <img src={"tool-logos/" + t.toLowerCase().replace(/ /g, "-") + ".svg?v=2"} alt="" width="20" height="20" />}
               {t}
             </span>
           ))}
@@ -923,7 +935,7 @@ function AppV2() {
     else if (activeProject) document.title = activeProject.title + " | " + base;
     else if (route.page === "work") document.title = "All Work | " + base;
     else if (route.page === "about") document.title = "About, Skills & Experience | " + base;
-    else document.title = base + " | Product Designer";
+    else document.title = base + " | Product Designer & Product Manager";
   }, [route, activeProject, notFound]);
 
   return (

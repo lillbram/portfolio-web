@@ -6,7 +6,7 @@
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Did You Eat, Meal Tracking App | Bob Ellson</title>
-  <meta name="description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before." />
+  <meta name="description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before. I designed it at Prove Fit Indonesia in 2020 to 2021, and the app launched." />
   <meta name="theme-color" content="#10B981" />
   <link rel="canonical" href="https://bobellson.com/project/did-you-eat/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bob Ellson" />
   <meta property="og:title" content="Did You Eat, Meal Tracking App | Bob Ellson" />
-  <meta property="og:description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before." />
+  <meta property="og:description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before. I designed it at Prove Fit Indonesia in 2020 to 2021, and the app launched." />
   <meta property="og:url" content="https://bobellson.com/project/did-you-eat/" />
   <meta property="og:image" content="https://bobellson.com/did-you-eat-cover.webp" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Did You Eat, Meal Tracking App | Bob Ellson" />
-  <meta name="twitter:description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before." />
+  <meta name="twitter:description" content="Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before. I designed it at Prove Fit Indonesia in 2020 to 2021, and the app launched." />
   <meta name="twitter:image" content="https://bobellson.com/did-you-eat-cover.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -999,7 +999,7 @@
     }
 
     .v2-hero {
-      position: relative; padding: 197px var(--v2-gutter) 96px;
+      position: relative; padding: clamp(120px, 18vh, 197px) var(--v2-gutter) clamp(48px, 10vh, 96px);
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center; gap: 48px;
       background: radial-gradient(1200px 600px at 85% 40%, #1f5a43 0%, rgba(14, 36, 25, 0) 70%), linear-gradient(135deg, #0b1d15, #123626);
@@ -1010,9 +1010,11 @@
     .v2-hero-shot { flex: 1 1 480px; min-width: 0; max-width: 760px; width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); }
     @media (max-width: 900px) { .v2-hero { flex-direction: column; align-items: flex-start; min-height: 0; padding-top: 140px; } .v2-hero-shot { flex: none; } }
     .v2-hero-kicker { font-size: 29px; font-weight: 700; }
-    .v2-hero-title { font-size: clamp(49px, 6.5vw, 83px); font-weight: 800; line-height: 1.1; margin: 0; }
+    .v2-hero-title { font-size: clamp(36px, min(4.4vw, 7.2vh), 62px); font-weight: 800; line-height: 1.12; margin: 0; }
     .v2-hero-sub { font-size: 22px; font-weight: 400; line-height: 1.5; max-width: 800px; opacity: .92; }
-    .v2-hero-ctas { display: flex; gap: 16px; }
+    .v2-hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+    .v2-hero-ctas a { white-space: nowrap; }
+    @media (max-width: 480px) { .v2 .v2-hero-ctas a { padding-left: 20px; padding-right: 20px; } }
     .v2 .v2-hero .v2-btn-primary { background: white; color: var(--v2-deep-forest); }
     .v2 .v2-hero .v2-btn-secondary { background: transparent; color: white; border-color: white; }
 

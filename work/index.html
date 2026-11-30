@@ -6,7 +6,7 @@
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>All Work | Bob Ellson</title>
-  <meta name="description" content="Every project by Bob Ellson, Product Designer. B2B systems, design systems and mobile apps." />
+  <meta name="description" content="Every project by Bob Ellson, Product Designer &amp; Product Manager. B2B systems, design systems and mobile apps." />
   <meta name="theme-color" content="#10B981" />
   <link rel="canonical" href="https://bobellson.com/work/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bob Ellson" />
   <meta property="og:title" content="All Work | Bob Ellson" />
-  <meta property="og:description" content="Every project by Bob Ellson, Product Designer. B2B systems, design systems and mobile apps." />
+  <meta property="og:description" content="Every project by Bob Ellson, Product Designer &amp; Product Manager. B2B systems, design systems and mobile apps." />
   <meta property="og:url" content="https://bobellson.com/work/" />
   <meta property="og:image" content="https://bobellson.com/og-cover.jpg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="All Work | Bob Ellson" />
-  <meta name="twitter:description" content="Every project by Bob Ellson, Product Designer. B2B systems, design systems and mobile apps." />
+  <meta name="twitter:description" content="Every project by Bob Ellson, Product Designer &amp; Product Manager. B2B systems, design systems and mobile apps." />
   <meta name="twitter:image" content="https://bobellson.com/og-cover.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -999,7 +999,7 @@
     }
 
     .v2-hero {
-      position: relative; padding: 197px var(--v2-gutter) 96px;
+      position: relative; padding: clamp(120px, 18vh, 197px) var(--v2-gutter) clamp(48px, 10vh, 96px);
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center; gap: 48px;
       background: radial-gradient(1200px 600px at 85% 40%, #1f5a43 0%, rgba(14, 36, 25, 0) 70%), linear-gradient(135deg, #0b1d15, #123626);
@@ -1010,9 +1010,11 @@
     .v2-hero-shot { flex: 1 1 480px; min-width: 0; max-width: 760px; width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); }
     @media (max-width: 900px) { .v2-hero { flex-direction: column; align-items: flex-start; min-height: 0; padding-top: 140px; } .v2-hero-shot { flex: none; } }
     .v2-hero-kicker { font-size: 29px; font-weight: 700; }
-    .v2-hero-title { font-size: clamp(49px, 6.5vw, 83px); font-weight: 800; line-height: 1.1; margin: 0; }
+    .v2-hero-title { font-size: clamp(36px, min(4.4vw, 7.2vh), 62px); font-weight: 800; line-height: 1.12; margin: 0; }
     .v2-hero-sub { font-size: 22px; font-weight: 400; line-height: 1.5; max-width: 800px; opacity: .92; }
-    .v2-hero-ctas { display: flex; gap: 16px; }
+    .v2-hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+    .v2-hero-ctas a { white-space: nowrap; }
+    @media (max-width: 480px) { .v2 .v2-hero-ctas a { padding-left: 20px; padding-right: 20px; } }
     .v2 .v2-hero .v2-btn-primary { background: white; color: var(--v2-deep-forest); }
     .v2 .v2-hero .v2-btn-secondary { background: transparent; color: white; border-color: white; }
 

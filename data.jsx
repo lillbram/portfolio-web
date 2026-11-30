@@ -1106,7 +1106,7 @@ const PROJECTS = [
     accent: "#F97316",
     demo: "https://lillbram.github.io/did-you-eat/",
     summary:
-      "Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before.",
+      "Did You Eat is a mobile meal tracking app built for noticing, not judging. Users log a meal with a photo, add how they felt, and get gentle reflections that reveal eating patterns they never noticed before. I designed it at Prove Fit Indonesia in 2020 to 2021, and the app launched.",
     body: [],
     contextBreakdown: [
       {
