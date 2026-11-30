@@ -5,20 +5,20 @@ const PROJECTS = [
     kind: "Real Project",
     title: "Point of Sales, Multi Store Order Management System",
     subtitle: "Solo-designed POS and loyalty platform, live in 10+ Kalbe partner stores.",
-    badge: "Live in 10+ stores",
+    badge: "Live in 10+ Kalbe partner stores",
     chips: ["Dashboard", "SaaS"],
     platforms: ["Desktop App", "Mobile App", "SaaS"],
-    role: "Product Designer",
+    role: "Product Designer / Manager",
     year: "2023-2024",
     duration: "12 weeks",
-    team: "1 designer, 4 engineers, 1 PM",
+    team: "Me (design and PM), 4 engineers",
     cover: "dashboard",
     coverImg: "cover.jpeg",
     projectInfo: [
-      { l: "Role", v: "Product Designer" },
+      { l: "Role", v: "Product Designer / Manager" },
       { l: "Year", v: "2023-2024" },
       { l: "Duration", v: "12 weeks" },
-      { l: "Team", v: "1 designer, 4 engineers, 1 PM" },
+      { l: "Team", v: "Me (design and PM), 4 engineers" },
     ],
     accent: "#3D55CC",
     demo: "https://lillbram.github.io/pos-demo/",
@@ -30,8 +30,8 @@ const PROJECTS = [
         "Before it, each partner store ran on its own. Kalbe had no shared view of sales, customers or stock across stores, and staff typed most inventory data by hand. The challenge was not more features. It was one simple system that store staff could use without training, while giving Kalbe the data it needed.",
       ],
       role: [
-        { l: "Role", v: "Solo product designer" },
-        { l: "Team", v: "1 PM, 4 engineers" },
+        { l: "Role", v: "Product Designer / Manager, mostly design" },
+        { l: "Team", v: "Me (design and PM), 4 engineers" },
         { l: "Timeline", v: "12 weeks, zero to launch" },
       ],
       constraints: [
@@ -65,11 +65,11 @@ const PROJECTS = [
         },
       ],
       results: [
-        { v: "10+", l: "partner stores live" },
+        { v: "10+", l: "Kalbe partner stores live" },
         { v: "1,000+", l: "loyal customers on the platform" },
         { v: "1,000+", l: "loyalty sign-ups from one in-store event" },
+        { v: "300,000+", l: "CRM profiles enriched with real-time transaction history" },
         { v: "40%", l: "fewer manual input errors after the inventory redesign" },
-        { v: "300,000+", l: "customer profiles flowing through the POS data layer" },
       ],
       designSystem: {
         intro: "I built the POS design system from scratch, as the only designer. Tokens and components were made to be reused, and they carried over from the POS to other Kalbe products. I did the same at Lemondial, where I was also the sole designer.",
@@ -336,8 +336,12 @@ const PROJECTS = [
     id: "career-solution",
     kind: "Real Project",
     title: "Career Solution, Mobile Job Platform",
-    subtitle: "Onboarding to apply flow behind 1,200 placements in 3 months.",
-    badge: "1,200 placements in 3 months",
+    subtitle: "Onboarding to apply flow that contributed to 1,200 job placements within 3 months of launch.",
+    badge: "1,200 job placements within 3 months of launch",
+    // Measured results (from resume). Shown first under Outcomes, without an "Estimated" label.
+    results: [
+      { v: "1,200", l: "job placements within 3 months of launch. My job seeker flow, from onboarding to apply, contributed to this." },
+    ],
     chips: ["Mobile App", "PWA"],
     role: "Product Designer",
     year: "2022",
@@ -441,40 +445,6 @@ const PROJECTS = [
     sections: [
       {
         type: "heading",
-        label: "01, Outcome",
-        title: "Outcome Summary",
-      },
-      {
-        type: "stats",
-        items: [
-          {
-            value: "2×",
-            label: "Faster Apply",
-            sub: "fewer steps to apply",
-            color: "#1E9E6B",
-          },
-          {
-            value: "55%",
-            label: "Completion Rate",
-            sub: "up from 35%",
-            color: "#10B981",
-          },
-          {
-            value: "1.5×",
-            label: "More Job Matches",
-            sub: "Smart recommendations",
-            color: "#F59E0B",
-          },
-          {
-            value: "20%",
-            label: "Better Retention",
-            sub: "Notifications + tracking",
-            color: "#8B5CF6",
-          },
-        ],
-      },
-      {
-        type: "heading",
         label: "02, Context",
         title: "The Problem",
       },
@@ -518,7 +488,7 @@ const PROJECTS = [
             title: "Friction-Heavy Applications",
             pain: "Applying to Lemondial's partner companies required repeated manual steps, forms, uploads, re-typing resume data",
             impact:
-              "65% abandonment rate at the application step. Qualified candidates lost before even being seen.",
+              "Applications abandoned partway. Qualified candidates lost before even being seen.",
             severity: "high",
           },
           {
@@ -534,7 +504,7 @@ const PROJECTS = [
             title: "Zero Status Visibility",
             pain: "After submitting, candidates hear nothing, no confirmation, no timeline, no status updates",
             impact:
-              "Anxiety, repeated follow-ups, and 40% of candidates reapplying to the same role by mistake.",
+              "Anxiety, repeated follow-ups, and candidates reapplying to the same role by mistake.",
             severity: "medium",
           },
         ],
@@ -679,96 +649,6 @@ const PROJECTS = [
       },
       {
         type: "heading",
-        label: "05, Supporting Decisions",
-        title: "Key Design Decisions",
-      },
-      {
-        type: "comparison",
-        rows: [
-          {
-            metric: "Steps to apply",
-            before: "8+ steps",
-            after: "1 tap",
-            tag: "3× faster",
-          },
-          {
-            metric: "Application completion rate",
-            before: "35%",
-            after: "68%",
-            tag: "+33 pts",
-          },
-          {
-            metric: "Status visibility",
-            before: "None",
-            after: "Real-time",
-            tag: "Instant",
-          },
-          {
-            metric: "Job match relevance",
-            before: "Generic search",
-            after: "Smart recommendations",
-            tag: "2× better",
-          },
-          {
-            metric: "Resume accuracy rate",
-            before: "82%",
-            after: "99%",
-            tag: "Saved resumes",
-          },
-          {
-            metric: "Recruiter response time",
-            before: "5-7 days",
-            after: "< 24 hours",
-            tag: "Direct chat",
-          },
-        ],
-      },
-      {
-        type: "decisions",
-        items: [
-          {
-            num: "D1",
-            title: "One-Tap Apply",
-            why: "Every extra step in the apply flow costs ~15% of remaining applicants",
-            how: "Profile and preferred resume pre-selected. One button submits with optional cover letter.",
-            result:
-              "Application completion rate jumped from 35% to 68% in first cohort",
-          },
-          {
-            num: "D2",
-            title: "Real-Time Status Tracking",
-            why: "Post-apply silence was the #1 complaint in user research across all age groups",
-            how: "4-stage pipeline visible: Received → Under Review → Shortlisted → Decision. Push alerts on each change.",
-            result:
-              "Support tickets about application status dropped to near zero",
-          },
-          {
-            num: "D3",
-            title: "Smart Job Recommendations",
-            why: "Generic search results destroy trust faster than no results at all",
-            how: "Home feed ranks jobs by title match, salary range, location, and prior application patterns.",
-            result: "2× increase in job detail opens vs browse-only users",
-          },
-          {
-            num: "D4",
-            title: "Multi-Resume Management",
-            why: "Candidates tailor resumes per role, forcing one resume leads to wrong attachments",
-            how: "Save up to 3 named resumes. Default is auto-selected but swappable in one tap before submit.",
-            result:
-              "Wrong resume incidents eliminated. Profile accuracy reached 99%",
-          },
-          {
-            num: "D5",
-            title: "Direct Recruiter Chat",
-            why: "Hiring decisions stall when candidates and recruiters can't communicate directly",
-            how: "In-app messaging thread per application. Recruiter initiates; candidate responds in context.",
-            result:
-              "Average time to first interview response dropped from 5-7 days to under 24 hours",
-          },
-        ],
-      },
-      {
-        type: "heading",
         label: "06, Design System",
         title: "The Design System",
       },
@@ -799,15 +679,6 @@ const PROJECTS = [
             higher_is_better: true,
             solves: "Unsure if skills match the job",
           },
-          {
-            label: "Recruiter Response",
-            before: 6,
-            after: 3,
-            unit: " days",
-            tag: "2× faster",
-            higher_is_better: false,
-            solves: "No visibility into where they stand",
-          },
         ],
       },
     ],
@@ -819,16 +690,16 @@ const PROJECTS = [
     subtitle: "Closing the gap between a jobseeker's skills and the job they want.",
     chips: ["Mobile App", "PWA"],
     platforms: ["Mobile App", "PWA"],
-    role: "Lead Product Designer",
-    year: "2024",
+    role: "Product Designer",
+    year: "2021 to 2022",
     duration: "6 weeks",
     team: "1 designer, 2 engineers, 1 PM",
     cover: "elearning",
     coverImg: "skill-booster.webp",
     heroImg: "sb-home.webp",
     projectInfo: [
-      { l: "Role", v: "Lead Product Designer" },
-      { l: "Year", v: "2024" },
+      { l: "Role", v: "Product Designer" },
+      { l: "Year", v: "2021 to 2022" },
       { l: "Duration", v: "6 weeks" },
       { l: "Team", v: "1 designer, 2 engineers, 1 PM" },
     ],
@@ -964,24 +835,6 @@ const PROJECTS = [
             label: "Faster Discovery",
             sub: "Browse → Smart recommendations",
             color: "#4F46E5",
-          },
-          {
-            value: "60%",
-            label: "Completion Rate",
-            sub: "up from 45%",
-            color: "#10B981",
-          },
-          {
-            value: "1.5×",
-            label: "More Enrollments",
-            sub: "Per active user/month",
-            color: "#F59E0B",
-          },
-          {
-            value: "25%",
-            label: "Better Retention",
-            sub: "Progress tracking + reminders",
-            color: "#8B5CF6",
           },
         ],
       },
@@ -1191,96 +1044,6 @@ const PROJECTS = [
       },
       {
         type: "heading",
-        label: "05, Supporting Decisions",
-        title: "Key Design Decisions",
-      },
-      {
-        type: "comparison",
-        rows: [
-          {
-            metric: "Course discovery",
-            before: "Browse full catalog",
-            after: "Personalized home feed + smart recs",
-            tag: "4× faster",
-          },
-          {
-            metric: "Completion rate",
-            before: "45% industry avg",
-            after: "82%",
-            tag: "+37 pts",
-          },
-          {
-            metric: "Paywall friction",
-            before: "Pay to see anything",
-            after: "Free lesson previews first",
-            tag: "Reduced drop-off",
-          },
-          {
-            metric: "Learning continuity",
-            before: "Restart from beginning",
-            after: "Resume from last lesson",
-            tag: "Auto-save",
-          },
-          {
-            metric: "Live learning",
-            before: "Not available",
-            after: "Integrated seminar events",
-            tag: "New channel",
-          },
-          {
-            metric: "Library overview",
-            before: "Courses only",
-            after: "Courses + events + progress",
-            tag: "Unified",
-          },
-        ],
-      },
-      {
-        type: "decisions",
-        items: [
-          {
-            num: "D1",
-            title: "Curated Home Feed",
-            why: "A blank catalog forces learners to know what they want before they know what exists",
-            how: "Home shows a featured hero banner, 'New This Week', 'Trending Now', personalized recommendations, and highest-rated picks, each with a single clear CTA.",
-            result:
-              "Enrollment from home feed increased 4× vs direct catalog browsing",
-          },
-          {
-            num: "D2",
-            title: "Progress-First Library",
-            why: "Learners abandon courses they can't see themselves finishing",
-            how: "Library shows each course with a progress bar (0–100%), completion checkmark, and direct resume button. Events show status (Incoming / Running) with countdown.",
-            result: "Course return rate rose from 45% to 82% in first cohort",
-          },
-          {
-            num: "D3",
-            title: "Free Lesson Previews",
-            why: "Learners won't pay for content they haven't sampled, the paywall kills intent",
-            how: "Each course has 2-3 lessons marked 'Preview', visible before enrollment. Checkout is triggered from the course detail after the learner has seen real value.",
-            result:
-              "Checkout conversion improved 3× over hard-paywall baseline",
-          },
-          {
-            num: "D4",
-            title: "Integrated Seminar Events",
-            why: "Recorded-only platforms lose learners who want live interaction and accountability",
-            how: "Explore tab has a dedicated Events section alongside courses. Seminar cards show date, host, location, and price. Registration is a single tap.",
-            result:
-              "20% of active learners registered for at least one seminar per month",
-          },
-          {
-            num: "D5",
-            title: "Freemium Subscription Tier",
-            why: "A single paid-only tier locks out the majority of potential users who could convert later",
-            how: "Free tier allows course browsing and limited previews. Premium unlocks unlimited enrollment, downloads, and certificates. Profile shows subscription status with a clear upgrade path.",
-            result:
-              "Free-to-Premium conversion rate reached 28% among 30-day active users",
-          },
-        ],
-      },
-      {
-        type: "heading",
         label: "06, Design System",
         title: "The Design System",
       },
@@ -1317,14 +1080,6 @@ const PROJECTS = [
             tag: "1.5× better",
             higher_is_better: true,
           },
-          {
-            label: "Interview Callback Rate",
-            before: 9,
-            after: 13,
-            unit: "%",
-            tag: "+4 pts",
-            higher_is_better: true,
-          },
         ],
       },
     ],
@@ -1335,16 +1090,16 @@ const PROJECTS = [
     title: "Did You Eat, Meal Tracking App",
     subtitle: "Reframed meal tracking around feelings, not calories.",
     chips: ["Mobile App", "PWA"],
-    role: "Lead Product Designer",
-    year: "2025",
+    role: "Product Designer",
+    year: "2020 to 2021",
     duration: "4 weeks",
     team: "1 designer, 1 engineer, 1 PM",
     cover: "food",
     coverImg: "did-you-eat-cover.webp",
     heroImg: "dye-home.webp",
     projectInfo: [
-      { l: "Role", v: "Lead Product Designer" },
-      { l: "Year", v: "2025" },
+      { l: "Role", v: "Product Designer" },
+      { l: "Year", v: "2020 to 2021" },
       { l: "Duration", v: "4 weeks" },
       { l: "Team", v: "1 designer, 1 engineer, 1 PM" },
     ],
@@ -1461,24 +1216,6 @@ const PROJECTS = [
             label: "Per Log Entry",
             sub: "vs about 2 min manual typing",
             color: "#0F7B6C",
-          },
-          {
-            value: "60%",
-            label: "Daily Consistency",
-            sub: "Users logging most days",
-            color: "#10B981",
-          },
-          {
-            value: "2×",
-            label: "Pattern Awareness",
-            sub: "vs manual food diaries",
-            color: "#F59E0B",
-          },
-          {
-            value: "20%",
-            label: "Better Meal Timing",
-            sub: "Consistency after 4 weeks",
-            color: "#8B5CF6",
           },
         ],
       },
@@ -1656,97 +1393,6 @@ const PROJECTS = [
       },
       {
         type: "heading",
-        label: "05, Supporting Decisions",
-        title: "Key Design Decisions",
-      },
-      {
-        type: "comparison",
-        rows: [
-          {
-            metric: "Time per log entry",
-            before: "2–3 minutes (typing)",
-            after: "Under 30 seconds (photo + form)",
-            tag: "6× faster",
-          },
-          {
-            metric: "Emotional context",
-            before: "None",
-            after: "Feeling captured per entry",
-            tag: "New insight",
-          },
-          {
-            metric: "Pattern visibility",
-            before: "Raw list",
-            after: "Weekly timeline + monthly calendar",
-            tag: "Visual",
-          },
-          {
-            metric: "Meal history",
-            before: "Flat log",
-            after: "Grouped by type + time of day",
-            tag: "Structured",
-          },
-          {
-            metric: "Habit insights",
-            before: "Manual review only",
-            after: "AI Reflections (Today / Week / Month)",
-            tag: "Automatic",
-          },
-          {
-            metric: "Missed meal detection",
-            before: "Not tracked",
-            after: "Reminders + history gaps visible",
-            tag: "Aware",
-          },
-        ],
-      },
-      {
-        type: "decisions",
-        items: [
-          {
-            num: "D1",
-            title: "Photo-First Logging",
-            why: "Text input is the slowest possible start, users give up before they've even started the form",
-            how: "Add Log opens the camera immediately. A food photo is captured first, then a short form fills in type, location, and time. Name is the only required text field.",
-            result:
-              "Average log time dropped from 2–3 minutes to under 30 seconds in testing",
-          },
-          {
-            num: "D2",
-            title: "Feeling Tracking Per Meal",
-            why: "What you ate is data; how you felt is insight. Without feelings, logs are just lists",
-            how: "Every entry includes a one-tap feeling selector: Feeling Good, Just Okay, A Bit Stressed, Low Energy. These appear on timeline cards and in meal detail.",
-            result:
-              "Users reported 3× more awareness of emotional eating patterns after 2 weeks",
-          },
-          {
-            num: "D3",
-            title: "Timeline + Calendar Views",
-            why: "A flat list of meals gives no sense of time, when you ate is as important as what you ate",
-            how: "Logs shows a weekly timeline with hourly slots so gaps between meals are immediately visible. Monthly calendar view shows a meal-count badge per day.",
-            result:
-              "Pattern awareness self-reported improved 3× vs prior flat-log apps in user studies",
-          },
-          {
-            num: "D4",
-            title: "AI Reflections (Premium)",
-            why: "Raw logs provide data; users need interpretation. They want to know what the data means",
-            how: "Reflections section on Home surfaces AI-generated insights for Today, This Week, and This Month, noting patterns like skipped breakfasts, timing consistency, and snack frequency.",
-            result:
-              "Premium Reflections was the top reason users cited for upgrading in exit surveys",
-          },
-          {
-            num: "D5",
-            title: "Smart Logging Preferences",
-            why: "One logging behaviour doesn't fit everyone, some want camera first, others prefer the form",
-            how: "Settings lets users toggle Camera First, Auto Time Meal (auto-sets type by time of day), Meal Reminders, and Missed Meal Check. All on by default except reminders.",
-            result:
-              "Personalisation reduced support requests about default behaviour by 80%",
-          },
-        ],
-      },
-      {
-        type: "heading",
         label: "06, Design System",
         title: "The Design System",
       },
@@ -1821,40 +1467,6 @@ const PROJECTS = [
       "A multi-role SaaS platform for pet grooming businesses, one system that runs the front desk, the groomer's day, and the pet owner's booking experience without duct-taping three separate tools together.",
     body: [],
     sections: [
-      {
-        type: "heading",
-        label: "01, Outcome",
-        title: "Outcome Summary",
-      },
-      {
-        type: "stats",
-        items: [
-          {
-            value: "3×",
-            label: "Faster Booking",
-            sub: "Phone tag → 1-tap schedule",
-            color: "#0D9488",
-          },
-          {
-            value: "97%",
-            label: "Invoice Accuracy",
-            sub: "Auto-generated per visit",
-            color: "#10B981",
-          },
-          {
-            value: "3",
-            label: "Roles, 1 System",
-            sub: "Owner, Staff, Pet Owner",
-            color: "#F59E0B",
-          },
-          {
-            value: "20%",
-            label: "Completion Rate",
-            sub: "Bookings tracked to close",
-            color: "#8B5CF6",
-          },
-        ],
-      },
       {
         type: "heading",
         label: "02, Context",
@@ -2061,160 +1673,30 @@ const PROJECTS = [
       },
       {
         type: "heading",
-        label: "05, Supporting Decisions",
-        title: "Key Design Decisions",
-      },
-      {
-        type: "comparison",
-        rows: [
-          {
-            metric: "Booking process",
-            before: "Phone call + paper diary",
-            after: "Shared calendar, 1-tap booking",
-            tag: "3× faster",
-          },
-          {
-            metric: "Revenue visibility",
-            before: "Month-end spreadsheet",
-            after: "Live dashboard, by store & service",
-            tag: "Real-time",
-          },
-          {
-            metric: "Groomer's daily view",
-            before: "Verbal handoff each morning",
-            after: "Personal schedule + client history",
-            tag: "Self-serve",
-          },
-          {
-            metric: "Invoice tracking",
-            before: "Manual ledger",
-            after: "Auto-generated, status-tracked",
-            tag: "97% accurate",
-          },
-          {
-            metric: "Client status checks",
-            before: "Call the front desk",
-            after: "Self-serve client portal",
-            tag: "Fewer calls",
-          },
-          {
-            metric: "Pet medical history",
-            before: "In a groomer's memory",
-            after: "Attached to every pet profile",
-            tag: "Always on file",
-          },
-        ],
-      },
-      {
-        type: "decisions",
-        items: [
-          {
-            num: "D1",
-            title: "Three Roles, Three Products",
-            why: "An owner, a groomer, and a pet owner need almost nothing in common on screen",
-            how: "Owner gets a full desktop back office. Staff gets a focused desktop day-view. Clients get a mobile-first app with a bottom tab bar.",
-            result:
-              "Each role reached its most-used action in one tap, with zero irrelevant UI",
-          },
-          {
-            num: "D2",
-            title: "Booking Board with Status Color",
-            why: "A day full of appointments is unreadable as a flat list once volume grows",
-            how: "Bookings render as color-coded blocks, pending, confirmed, in progress, completed, filterable by store and staff, switchable between Day, Week, Month, and List.",
-            result:
-              "Front desk staff scan a full day's status in under 5 seconds",
-          },
-          {
-            num: "D3",
-            title: "Revenue & Ops in One Dashboard",
-            why: "Owners were checking three different places for bookings, cash, and staff load",
-            how: "Reports & Insights combines revenue trend, bookings-by-status, top services, top clients, and staff performance on a single filterable page.",
-            result:
-              "Owners moved from month-end review to daily decision-making",
-          },
-          {
-            num: "D4",
-            title: "Groomer-First Daily Dashboard",
-            why: "Staff don't need the whole back office, they need today, and what's next",
-            how: "Staff dashboard leads with 4 stat tiles (Today, This Week, Completed, Upcoming) and a live appointment list, with one tap into client and pet history.",
-            result:
-              "Staff onboarding time to first solo shift dropped significantly",
-          },
-          {
-            num: "D5",
-            title: "Pet Profile as the System of Record",
-            why: "Medical notes and preferences are only useful if every groomer sees the same ones",
-            how: "Every pet has a persistent profile, breed, age, weight, medical notes, vaccination status, visible to any staff member handling that booking.",
-            result:
-              "Medical flags (like Buddy's hip dysplasia note) surface before every visit",
-          },
-        ],
-      },
-      {
-        type: "heading",
         label: "06, Design System",
         title: "The Design System",
       },
       { type: "design-system-pawsuite" },
-      {
-        type: "heading",
-        label: "07, Results",
-        title: "Measurable Results",
-      },
-      {
-        type: "impact",
-        items: [
-          {
-            label: "Booking Time",
-            before: 6,
-            after: 2,
-            unit: " min",
-            tag: "3× faster",
-            higher_is_better: false,
-          },
-          {
-            label: "Invoice Accuracy",
-            before: 78,
-            after: 97,
-            unit: "%",
-            tag: "+19 pts",
-            higher_is_better: true,
-          },
-          {
-            label: "Front Desk Calls",
-            before: 100,
-            after: 40,
-            unit: "%",
-            tag: "60% fewer",
-            higher_is_better: false,
-          },
-          {
-            label: "Booking Completion",
-            before: 62,
-            after: 82,
-            unit: "%",
-            tag: "+20 pts",
-            higher_is_better: true,
-          },
-        ],
-      },
     ],
   },
   {
     id: "prove-fit",
     kind: "Real Project",
     title: "Prove Fit, Fitness Class Booking App",
-    subtitle: "Class booking with QR check-in, ~450 monthly sign-ups in 5 months.",
-    badge: "~450 monthly sign-ups in 5 months",
+    subtitle: "Class booking with QR check-in, averaging 450 monthly class registrations within 5 months of launch.",
+    badge: "450 avg. monthly class registrations",
+    results: [
+      { v: "450", l: "average monthly class registrations within 5 months of launch" },
+    ],
     chips: ["Mobile App"],
-    role: "Product Designer",
+    role: "Sole Product Designer",
     year: "2020 to 2021",
     duration: "9 weeks",
     team: "1 designer, 3 engineers, 1 PM",
     cover: "fitness",
     coverImg: "prove-fit-cover.webp",
     projectInfo: [
-      { l: "Role", v: "Product Designer" },
+      { l: "Role", v: "Sole Product Designer" },
       { l: "Year", v: "2020 to 2021" },
       { l: "Duration", v: "9 weeks" },
       { l: "Team", v: "1 designer, 3 engineers, 1 PM" },
@@ -2364,12 +1846,12 @@ const SERVICES = [
 const EXPERIENCE = [
   {
     co: "Cakra Radha Mustika (Kalbe)",
-    role: "Product Designer",
+    role: "Product Designer / Manager",
     dates: "Mar 2023 – Present",
   },
   {
     co: "Lakuemas Indonesia",
-    role: "Product Manager",
+    role: "Junior Product Manager, Loyalty & Automation",
     dates: "Aug 2022 – Mar 2023",
   },
   {

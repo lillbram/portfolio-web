@@ -237,7 +237,7 @@ function HomeV2({ projects, onOpen, onNav }) {
             Product Designer in Jakarta.
           </h2>
           <p className="v2-body" style={{ margin: 0 }}>
-            5 years taking B2B and mobile products from 0 to 1.
+            6+ years taking B2B and mobile products from 0 to 1.
           </p>
           <a href="/about/" className="v2-btn-primary" style={{ alignSelf: "flex-start" }} onClick={(e) => onNav(e, "/about/")}>More about me &amp; resume →</a>
         </div>
@@ -435,6 +435,20 @@ function StoryDecisions({ items }) {
   );
 }
 
+/* Measured results. Estimates are rendered separately and labelled one by one. */
+function ResultsGrid({ items }) {
+  return (
+    <div className="v2-results">
+      {items.map((r, i) => (
+        <div key={i} className="v2-result">
+          <div className="v2-result-v">{r.v}</div>
+          <div className="v2-result-l">{r.l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function DesignSystemV2({ ds }) {
   const light = ["#F8F6F1"];
   return (
@@ -564,14 +578,18 @@ function CaseStudyV2({ project, projects, onOpen }) {
   const idx = projects.findIndex((p) => p.id === project.id);
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
-  const lead = stats ? stats.items[0] : null;
+  // Estimates only show once they carry a one-line `note` in data.jsx saying
+  // how they were estimated. No note, no number on the page.
+  const lead = (stats && stats.items.find((it) => it.note)) || null;
+  const estimates = impact ? impact.items.filter((it) => it.note) : [];
+  const results = project.results || [];
   const story = project.story || null;
 
   return (
     <div className="v2-container" style={{ paddingBottom: 48 }}>
       <ReadingProgress />
       {/* Hero */}
-      <div style={{ padding: "96px 0 0" }}>
+      <div style={{ padding: "96px 0 32px" }}>
         <h1 style={{ fontSize: "clamp(36px, 8vw, 62px)", fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 16px" }}>
           {shortTitle(project)}
         </h1>
@@ -603,6 +621,7 @@ function CaseStudyV2({ project, projects, onOpen }) {
             <div className="v2-eyebrow" style={{ marginBottom: 6 }}>Estimated impact</div>
             <div style={{ fontSize: 42, fontWeight: 800, color: "var(--v2-deep-forest)" }}>{lead.value} {lead.label}</div>
             <div style={{ fontSize: 20, color: "var(--v2-slate)", marginTop: 6 }}>{lead.sub}</div>
+            <div className="v2-cs-stat-solves">How estimated: {lead.note}</div>
           </div>
         )}
       </div>
@@ -675,36 +694,29 @@ function CaseStudyV2({ project, projects, onOpen }) {
           </div>
           <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
             <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>Results</h2>
-            <div className="v2-results">
-              {story.results.map((r, i) => (
-                <div key={i} className="v2-result">
-                  <div className="v2-result-v">{r.v}</div>
-                  <div className="v2-result-l">{r.l}</div>
-                </div>
-              ))}
-            </div>
+            <ResultsGrid items={story.results} />
           </div>
         </>
       )}
 
       {/* Outcomes & Business Impact */}
-      {impact && !story && (
+      {!story && (results.length > 0 || estimates.length > 0) && (
         <div style={{ padding: "64px 0", borderTop: "1px solid var(--v2-border)" }}>
           <h2 style={{ fontSize: 36, fontWeight: 800, color: "var(--v2-deep-forest)", margin: 0 }}>
             Outcomes
           </h2>
-          <p className="v2-ctx-intro" style={{ marginTop: 12, marginBottom: 0 }}>
-            Estimated impact of the design. These figures are estimates, not measured results.
-          </p>
-          <div className={"v2-cs-stat-row" + (impact.items.length === 3 ? " v2-cs-stat-row--3" : "")}>
-            {impact.items.map((it, i) => (
+          {results.length > 0 && <ResultsGrid items={results} />}
+          {estimates.length > 0 && <div className={"v2-cs-stat-row" + (estimates.length === 3 ? " v2-cs-stat-row--3" : "")}>
+            {estimates.map((it, i) => (
               <div key={i} className="v2-cs-stat">
+                <div className="v2-eyebrow" style={{ fontSize: 12, marginBottom: 6 }}>Estimated</div>
                 <div className="v2-cs-stat-value">{it.before}{it.unit} → {it.after}{it.unit}</div>
                 <div className="v2-cs-stat-label">{it.label} — {it.tag}</div>
                 {it.solves && <div className="v2-cs-stat-solves">Solves: {it.solves}</div>}
+                <div className="v2-cs-stat-solves">How estimated: {it.note}</div>
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       )}
 
@@ -780,10 +792,10 @@ function AboutV2({ experience }) {
             Bridging business priorities with elegant interface logic.
           </h1>
           <p className="v2-body" style={{ margin: 0 }}>
-            Product Designer in Jakarta. 5 years taking B2B and mobile products from 0 to 1.
+            Product Designer in Jakarta. 6+ years taking B2B and mobile products from 0 to 1.
           </p>
           <p className="v2-body" style={{ margin: 0 }}>
-            I believe good design only matters when it solves a real problem for users and for the business. For over 5 years I have designed SaaS dashboards, mobile apps, and the design systems behind them.
+            I believe good design only matters when it solves a real problem for users and for the business. For 6+ years I have designed SaaS dashboards, mobile apps, and the design systems behind them.
           </p>
           <p className="v2-body" style={{ margin: 0 }}>
             My process starts with research, moves through quick prototypes, and ends with a design the team can build with confidence.
