@@ -69,10 +69,16 @@ function HeaderNavV2({ route, onNav }) {
           </a>
         ))}
       </div>
-      <span className="v2-status-pill">
-        <span className="v2-status-dot" />
-        Open to work
-      </span>
+      <div className="v2-header-actions">
+        <span className="v2-status-pill">
+          <span className="v2-status-dot" />
+          Open to work
+        </span>
+        <a href="resume.pdf" download className="v2-header-resume" aria-label="Download resume">
+          <span className="v2-header-resume-long">Download resume</span>
+          <span className="v2-header-resume-short">Resume</span> ↓
+        </a>
+      </div>
       <button type="button" className="v2-menu-btn" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           {menuOpen ? <><path d="M6 6 L18 18" /><path d="M18 6 L6 18" /></> : <><path d="M4 7 H20" /><path d="M4 12 H20" /><path d="M4 17 H20" /></>}
@@ -149,6 +155,13 @@ function WorkCardV2({ project, onOpen }) {
 }
 
 /* ── Page: Home ── */
+// Proof strip under the headline. Every figure comes from resume.pdf.
+const PROOF = [
+  { v: "10+", l: "stores live" },
+  { v: "300k+", l: "CRM profiles" },
+  { v: "98", l: "channels unified" },
+  { v: "IDR 300M", l: "first-month revenue" },
+];
 const HOW_I_WORK = [
   { n: "01", t: "Research", d: "Talk to users and map the system before screens." },
   { n: "02", t: "Prototype in code", d: "Working prototypes built with Claude Code, tested on real devices." },
@@ -170,6 +183,11 @@ function HomeV2({ projects, onOpen, onNav }) {
           <p className="v2-hero-sub">
             I built 2 design systems and a POS from zero to launch, and I prototype in real code.
           </p>
+          <ul className="v2-proof">
+            {PROOF.map((p) => (
+              <li key={p.l}><span className="v2-proof-v">{p.v}</span> <span className="v2-proof-l">{p.l}</span></li>
+            ))}
+          </ul>
           <div className="v2-hero-ctas">
             <a href="/work/" className="v2-btn-primary" onClick={(e) => onNav(e, "/work/")}>View Work</a>
             <a href="/#contact" className="v2-btn-secondary" onClick={(e) => onNav(e, "/#contact")}>Get in Touch</a>
