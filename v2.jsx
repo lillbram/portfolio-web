@@ -434,6 +434,14 @@ function ContextBlock({ block, project }) {
       </div>
     );
   }
+  if (block.type === "part") {
+    return (
+      <div className="v2-ctx-block v2-part">
+        <h2 className="v2-part-t">{block.title}</h2>
+        <p className="v2-ctx-body">{block.body}</p>
+      </div>
+    );
+  }
   // narrative
   const galleryClass = "v2-cs-gallery" + (block.bareImgs ? " v2-cs-gallery--bare" : "");
   return (
@@ -441,10 +449,10 @@ function ContextBlock({ block, project }) {
       <h3 className="v2-ctx-title">{block.title}</h3>
       {block.body && <p className="v2-ctx-body">{block.body}</p>}
       {block.todo && <TodoBox items={block.todo} />}
-      {block.demoNote && project.demo && (
+      {block.demoNote && (block.demo || project.demo) && (
         <>
           <p className="v2-ctx-body" style={{ marginTop: 16 }}>{block.demoNote}</p>
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary" style={{ marginTop: 8, marginBottom: 24, display: "inline-block", ...((block.demoBtnColor || project.demoBtnColor) ? { background: block.demoBtnColor || project.demoBtnColor } : {}), ...(!block.demoBtnColor && project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
+          <a href={block.demo || project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary" style={{ marginTop: 8, marginBottom: 24, display: "inline-block", ...((block.demoBtnColor || project.demoBtnColor) ? { background: block.demoBtnColor || project.demoBtnColor } : {}), ...(!block.demoBtnColor && project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
             Try the Interactive Prototype ↗
           </a>
         </>
@@ -650,6 +658,9 @@ function CaseStudyV2({ project, projects, onOpen }) {
   const lead = (stats && stats.items.find((it) => it.note)) || null;
   const estimates = impact ? impact.items.filter((it) => it.note) : [];
   const results = project.results || [];
+  // A case covering several apps lists them in `demos`; others have one `demo`.
+  const demos = project.demos || (project.demo ? [{ url: project.demo }] : []);
+  const demoStyle = { ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) };
   const story = project.story || null;
   const pmBlocks = ((story && story.pm) || []).filter((b) => SHOW_DRAFTS || !b.draft);
 
@@ -674,10 +685,14 @@ function CaseStudyV2({ project, projects, onOpen }) {
         {project.coverImg
           ? <img className="v2-cs-cover" style={{ marginTop: 32, aspectRatio: "16/8" }} src={project.coverImg} alt={project.title} />
           : <div className="v2-cs-cover v2-cover-empty" style={{ marginTop: 32, aspectRatio: "16/8" }}><span>Cover image placeholder</span></div>}
-        {project.demo && (
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary v2-cs-demo-top" style={{ ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
-            Try it live ↗
-          </a>
+        {demos.length > 0 && (
+          <div className="v2-cs-demos">
+            {demos.map((d) => (
+              <a key={d.url} href={d.url} target="_blank" rel="noopener noreferrer" className="v2-btn-primary v2-cs-demo-top" style={demoStyle}>
+                {d.label || "Try it live ↗"}
+              </a>
+            ))}
+          </div>
         )}
         {project.badge ? (
           <div className="v2-cs-banner">
@@ -799,14 +814,18 @@ function CaseStudyV2({ project, projects, onOpen }) {
         </div>
       )}
 
-      {project.demo && (
+      {demos.length > 0 && (
         <div style={{ padding: "48px 0", borderTop: "1px solid var(--v2-border)", textAlign: "center" }}>
           <h3 style={{ fontSize: 28, fontWeight: 800, color: "var(--v2-deep-forest)", margin: "0 0 20px" }}>
             Try the live demo
           </h3>
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="v2-btn-primary" style={{ display: "inline-block", ...(project.demoBtnColor ? { background: project.demoBtnColor } : {}), ...(project.demoBtnTextColor ? { color: project.demoBtnTextColor } : {}) }}>
-            Try the Interactive Demo ↗
-          </a>
+          <div className="v2-cs-demos v2-cs-demos--center">
+            {demos.map((d) => (
+              <a key={d.url} href={d.url} target="_blank" rel="noopener noreferrer" className="v2-btn-primary" style={{ display: "inline-block", ...demoStyle }}>
+                {d.label || "Try the Interactive Demo ↗"}
+              </a>
+            ))}
+          </div>
         </div>
       )}
 
@@ -957,7 +976,13 @@ function AboutV2({ experience }) {
 function parseRouteV2() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const projectMatch = path.match(/^\/project\/([^/]+)$/);
-  if (projectMatch) return { page: "project", id: decodeURIComponent(projectMatch[1]) };
+  if (projectMatch) {
+    const id = decodeURIComponent(projectMatch[1]);
+    const target = (window.MERGED || {})[id];
+    if (!target) return { page: "project", id };
+    history.replaceState(null, "", "/project/" + target + "/");
+    return { page: "project", id: target };
+  }
   if (path === "/work") return { page: "work" };
   if (path === "/about") return { page: "about" };
   if (path === "/" || path === "/index.html") return { page: "home" };

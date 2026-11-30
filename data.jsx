@@ -386,48 +386,71 @@ const PROJECTS = [
   {
     id: "career-solution",
     kind: "Real Project",
-    title: "Career Solution, Mobile Job Platform",
-    subtitle: "Onboarding to apply flow that contributed to 1,200 job placements within 3 months of launch.",
+    title: "Lemondial Talent Ecosystem",
+    subtitle: "A job app and a learning app for one skill-gap problem. My job seeker flow contributed to 1,200 placements within 3 months of launch.",
     badge: "1,200 job placements within 3 months of launch",
     // Measured results (from resume). Shown first under Outcomes, without an "Estimated" label.
     results: [
       { v: "1,200", l: "job placements within 3 months of launch. My job seeker flow, from onboarding to apply, contributed to this." },
     ],
     chips: ["Mobile App", "PWA"],
-    role: "Product Designer",
-    year: "2022",
-    duration: "8 weeks",
+    platforms: ["Mobile App", "PWA"],
+    role: "Product Designer, founding team",
+    year: "2021 to 2022",
+    duration: "8 weeks job app, 6 weeks learning app",
     team: "1 designer, 2 engineers, 1 PM",
     cover: "career",
     coverImg: "career-solution-cover.webp",
     heroImg: "career-home.webp",
     projectInfo: [
-      { l: "Role", v: "Product Designer" },
-      { l: "Year", v: "2022" },
-      { l: "Duration", v: "8 weeks" },
+      { l: "Role", v: "Product Designer, founding team" },
+      { l: "Year", v: "2021 to 2022" },
+      { l: "Duration", v: "8 weeks job app, 6 weeks learning app" },
       { l: "Team", v: "1 designer, 2 engineers, 1 PM" },
     ],
     accent: "#10B981",
     demo: "https://lillbram.github.io/career-solution-pwa/",
+    demos: [
+      { label: "Try the job app ↗", url: "https://lillbram.github.io/career-solution-pwa/" },
+      { label: "Try the learning app ↗", url: "https://lillbram.github.io/skillbooster-pwa/" },
+    ],
     summary:
-      "Career Solution is a mobile app that helps jobseekers and talent of Lemondial Career apply directly to Lemondial Career's partner companies, easily. It also helps jobseekers understand their skill gaps and points them to Skillboost to acquire the skills they need.",
+      "Two mobile apps for one problem: Lemondial Career's jobseekers could not tell whether their skills matched a role. Career Solution helps them find and apply to jobs at partner companies. Skillboost helps them build the skills those jobs ask for. I was a founding team member and designed both.",
     body: [],
     contextBreakdown: [
       {
         type: "problem-list",
         title: "The Problems",
-        intro:
-          "Lemondial Career's jobseekers kept running into three core problems:",
+        intro: "Lemondial Career's jobseekers kept running into three core problems:",
         items: [
           "Confusion and struggle to get clear, transparent job information",
-          "Difficulty understanding whether their actual skills matched the job requirements",
-          "No visibility into where they stood against what a role required before applying",
+          "No way to measure the gap between the skills they had and the skills the job needed",
+          "No structured path to close that skill gap before applying",
+        ],
+      },
+      {
+        type: "narrative",
+        title: "My Role",
+        body: "As a founding team member I influenced product vision, design direction and UX strategy, with ownership over core product decisions. I owned the design lifecycle from concept sketches to post-launch iteration, ran design sprints with an MVP-first approach, and defined the information architecture, user flows and interface patterns for both apps.",
+      },
+      {
+        type: "flow",
+        title: "How the Two Apps Connect",
+        flow: [
+          [{ t: "Career Solution", d: "Find a job and see the skill gap" }],
+          [{ t: "Skillboost", d: "Take courses and earn a certified badge" }],
+          [{ t: "Partner companies", d: "See the badge on the applicant" }],
         ],
       },
       {
         type: "narrative",
         title: "Company Vision",
         body: "The company vision is to guide all top talent at Lemondial Career toward their best career path. The Career Solution App serves as the primary solution to attract and gather top external talent while facilitating and empowering existing Lemondial Career members.",
+      },
+      {
+        type: "part",
+        title: "Career Solution: the Job App",
+        body: "Jobseekers and talent of Lemondial Career find jobs at partner companies, apply directly, follow each application, and see which skills they still need.",
       },
       {
         type: "narrative",
@@ -462,15 +485,6 @@ const PROJECTS = [
         body: "I chose blue as the primary color because it is the color jobseekers already connect with trust and professionalism on career platforms. Looking for a job is stressful, and users are asked to share their resume and work history, so the app has to feel safe and serious from the first screen. Blue also keeps key actions like Apply and Learn this easy to find. The background is light and clean, so job details such as salary, requirements, and application status are easy to read and compare. For typography I used Inter, a typeface designed for screens. It keeps small text such as job tags and status labels readable on mobile, which matters for jobseekers who check their applications on the go.",
       },
       {
-        type: "narrative",
-        title: "Prototype",
-        video: "career-solution-demo.mp4?v=3",
-        bareImgs: true,
-        body: "Creating a prototype is the best way to show management and users the flow of the app before development starts. It gives them a real feel for the app and its user experience, so they can give genuine feedback on the design and user experience.",
-        demoNote: "See how Career Solution was prototyped.",
-        demoBtnColor: "#3D5AFE",
-      },
-      {
         type: "feature",
         title: "Homepage",
         imgs: ["cs-home-1.webp", "cs-home-2.webp", "cs-home-3.webp", "cs-home-4.webp"],
@@ -492,6 +506,101 @@ const PROJECTS = [
         galleryMaxWidth: 680,
         body: "Learn Skill helps jobseekers close the skill gap for the job they want to apply for. This section directs users to the Skillboost app by Lemondial Career, where they learn skills verified and qualified by Lemondial Career's partner companies and earn a certified badge. The badge tells recruiters that the applicant is a Lemondial Career talent.",
       },
+      {
+        type: "narrative",
+        title: "Prototype",
+        video: "career-solution-demo.mp4?v=3",
+        bareImgs: true,
+        body: "Creating a prototype is the best way to show management and users the flow of the app before development starts. It gives them a real feel for the app and its user experience, so they can give genuine feedback on the design and user experience.",
+        demoNote: "See how Career Solution was prototyped.",
+        demoBtnColor: "#3D5AFE",
+      },
+      {
+        type: "part",
+        title: "Skillboost: the Learning App",
+        body: "Courses from expert instructors, structured as a learning journey instead of a scattered course catalog, so jobseekers can close the gap before applying.",
+      },
+      {
+        type: "narrative",
+        title: "User Interview",
+        body: "I did direct interviews with self-paced learners across different skill levels to understand why they were dropping courses within the first week, and what would actually bring them back to finish.",
+      },
+      {
+        type: "narrative",
+        title: "Sketch",
+        imgRows: [
+          [
+            "sb-sketch-row1-1.webp",
+            "sb-sketch-row1-2.webp",
+            "sb-sketch-row1-3.webp",
+            "sb-sketch-row1-4.webp",
+            "sb-sketch-row1-5.webp",
+          ],
+          [
+            "sb-sketch-row2-1.webp",
+            "sb-sketch-row2-2.webp",
+            "sb-sketch-row2-3.webp",
+            "sb-sketch-row2-4.webp",
+            "sb-sketch-row2-5.webp",
+          ],
+        ],
+        body: "The wireframes focused on a mobile-first learning journey, kept simple enough to browse one-handed, while still surfacing enough course detail to make an enrollment decision.",
+      },
+      {
+        type: "narrative",
+        title: "Site Construction",
+        img: "sb-site-construction.webp",
+        body: "The app's structure follows the learner's actual journey, discover, preview, enroll, learn, and track, instead of a generic content-library layout.",
+      },
+      {
+        type: "narrative",
+        title: "Design Decision",
+        imgs: [
+          "sb-design-decision-1.webp",
+          "sb-design-decision-2.webp",
+          "sb-design-decision-3.webp",
+        ],
+        bareImgs: true,
+        body: "The interface uses green as its primary color throughout, paired with generous whitespace and card-based layouts, signaling focus and calm in an experience designed to be used in short, frequent sessions.",
+      },
+      {
+        type: "feature",
+        title: "Home Dashboard",
+        img: "sb-home-dashboard.webp",
+        bareImgs: true,
+        body: "Home Dashboard is the entry point for users to check their summary progress and jump into the main purpose of the Skillboost app, continuing their last and newest activities.",
+      },
+      {
+        type: "feature",
+        title: "Course Detail",
+        imgs: [
+          "sb-course-detail-1.webp",
+          "sb-course-detail-2.webp",
+          "sb-course-complete.webp",
+        ],
+        bareImgs: true,
+        body: "Every course page leads with a free preview before any payment, plus instructor info, duration, and enrollment count to build trust. Once enrolled, the video player groups lessons into chapters with per-lesson completion dots, so learners always know exactly where they left off.",
+      },
+      {
+        type: "feature",
+        title: "My Library",
+        imgs: [
+          "sb-my-library.webp",
+          
+          
+        ],
+        bareImgs: true,
+        body: "One unified view of everything a learner has purchased or registered for, course progress bars, completion checkmarks, and upcoming or running seminar events, so nothing paid for gets forgotten.",
+      },
+      {
+        type: "narrative",
+        title: "Prototype as Real Experience",
+        video: "sb-prototype.mp4",
+        bareImgs: true,
+        body: "In this step, I helped users understand the design and the flow by giving them a prototype, so they could feel the actual user experience of the system before it was built.",
+        demo: "https://lillbram.github.io/skillbooster-pwa/",
+        demoNote: "See how Skillboost was prototyped for users.",
+      },
     ],
     sections: [
       {
@@ -502,7 +611,7 @@ const PROJECTS = [
       {
         type: "text",
         content:
-          "Lemondial Career's jobseekers sometimes got confused and struggled just to get clear job information, and struggled even more to understand whether their skills actually matched the job they were applying for. The challenge wasn't building another job board, it was making job information clear and showing jobseekers exactly where they stood against what a role required.",
+          "Lemondial Career's jobseekers sometimes got confused and struggled just to get clear job information, and struggled even more to understand whether their skills actually matched the job they were applying for. The challenge wasn't building another job board, it was making job information clear and showing jobseekers exactly where they stood against what a role required. Applicants were also being filtered out before an interview because their skills did not match, so showing the gap had to come with a way to close it.",
       },
       {
         type: "demo-cta",
@@ -736,6 +845,9 @@ const PROJECTS = [
   },
   {
     id: "skillbooster",
+    // Folded into the Lemondial case. Old links redirect there.
+    hidden: true,
+    mergedInto: "career-solution",
     kind: "Real Project",
     title: "Skillboost, E-Learning Mobile Platform",
     subtitle: "Closing the gap between a jobseeker's skills and the job they want.",
@@ -1918,5 +2030,7 @@ const EXPERIENCE = [
 ];
 
 window.PROJECTS = PROJECTS.filter((p) => !p.hidden);
+// Old project id -> id of the case it was folded into.
+window.MERGED = Object.fromEntries(PROJECTS.filter((p) => p.mergedInto).map((p) => [p.id, p.mergedInto]));
 window.SERVICES = SERVICES;
 window.EXPERIENCE = EXPERIENCE;

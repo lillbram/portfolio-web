@@ -14,12 +14,20 @@ const root = __dirname;
 
 // dist/data.js sets window.PROJECTS — evaluate it in a sandboxed `window`
 // to get the project list without duplicating it here.
+function loadMerged() {
+  return loadData().MERGED || {};
+}
+
 function loadProjects() {
+  return loadData().PROJECTS;
+}
+
+function loadData() {
   const code = fs.readFileSync(path.join(root, "dist/data.js"), "utf8");
   const sandbox = { window: {}, console };
   vm.createContext(sandbox);
   vm.runInContext(code, sandbox);
-  return sandbox.window.PROJECTS;
+  return sandbox.window;
 }
 
 function buildHead(indexHtml, { title, description, canonicalUrl, ogImage }) {
@@ -85,6 +93,13 @@ for (const p of projects) {
   const ogImage = p.coverImg ? `${SITE}/${p.coverImg}` : `${SITE}/og-cover.jpg`;
   const html = buildHead(indexHtml, { title, description, canonicalUrl, ogImage });
   writeShell(`project/${p.id}`, html);
+}
+
+// A folded-in project keeps its old URL: same shell as its target (so the
+// canonical link points there) and the app swaps the address on load.
+const merged = loadMerged();
+for (const [from, to] of Object.entries(merged)) {
+  writeShell(`project/${from}`, fs.readFileSync(path.join(root, `project/${to}/index.html`), "utf8"));
 }
 
 writeShell(
