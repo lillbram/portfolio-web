@@ -94,9 +94,17 @@ const PROJECTS = [
           why: "Most inventory data was typed by hand, and that was where mistakes came from.",
           result: "40% fewer manual input errors after the redesign.",
         },
+        {
+          title: "Bulk import before scanning",
+          chose: "Bulk CSV import in the product and inventory module.",
+          rejected: "Making barcode scanning the priority.",
+          why: "Store manager interviews showed that batch workflows were the real bottleneck.",
+        },
       ],
       results: [
         { v: "10+", l: "Kalbe partner stores live" },
+        { v: "2", l: "countries: live in Indonesia and one overseas market" },
+        { v: "20%", l: "year-on-year revenue increase in 2025" },
         { v: "1,000+", l: "loyal customers on the platform" },
         { v: "1,000+", l: "loyalty sign-ups from one in-store event" },
         { v: "300,000+", l: "CRM profiles enriched with real-time transaction history" },
@@ -177,7 +185,7 @@ const PROJECTS = [
       {
         type: "flow",
         title: "POS to CRM to KPoin Data Flow",
-        body: "Each transaction on the POS feeds the customer's profile and loyalty points.",
+        body: "Each transaction on the POS feeds the customer's profile and loyalty points. I defined the API contracts with engineering and prioritized the data fields around the marketing team's segmentation needs.",
         flow: [
           [{ t: "POS", d: "Cashier attaches the customer to the order" }],
           [{ t: "CRM", d: "Customer profile enriched with real-time transaction history" }],
@@ -429,6 +437,11 @@ const PROJECTS = [
         type: "narrative",
         title: "How I Worked",
         body: "As a founding team member I influenced product vision, design direction and UX strategy, with ownership over core product decisions. I owned the design lifecycle from concept sketches to post-launch iteration, ran design sprints with an MVP-first approach, and defined the information architecture, user flows and interface patterns for both apps.",
+      },
+      {
+        type: "narrative",
+        title: "MVP Scope",
+        body: "The first release covered job posting and application only. Messaging and analytics waited until after launch, based on user feedback signals.",
       },
       {
         type: "flow",
@@ -1903,6 +1916,11 @@ const PROJECTS = [
             solution: "Prove Fit connects to his smartwatch during class and tracks heart rate, calories, and duration. After each session he gets a summary he can compare with his average.",
           },
         ],
+      },
+      {
+        type: "narrative",
+        title: "What Came First",
+        body: "Class discovery and enrollment came ahead of social features, because early user interviews showed that discovery was the main barrier.",
       },
       {
         type: "narrative",

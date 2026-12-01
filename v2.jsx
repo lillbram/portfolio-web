@@ -528,7 +528,7 @@ function StoryDecisions({ items }) {
             <dt>Chose</dt><dd>{d.chose}</dd>
             <dt>Rejected</dt><dd>{d.rejected}</dd>
             <dt>Why</dt><dd>{d.why}</dd>
-            <dt>What happened</dt><dd>{d.result}</dd>
+            {d.result && <><dt>What happened</dt><dd>{d.result}</dd></>}
           </dl>
         </div>
       ))}
@@ -925,7 +925,7 @@ function AboutV2({ experience }) {
             Product Designer &amp; Product Manager in Jakarta. 6+ years taking B2B and mobile products from 0 to 1.
           </p>
           <p className="v2-body" style={{ margin: 0 }}>
-            At Kalbe Group I work as Product Designer / Manager on POS and CRM systems. Before that, as Junior Product Manager at Lakuemas, I launched a subscription program for a digital gold platform that made IDR 300 million in revenue in its first month.
+            At Kalbe Group I work as Product Designer / Manager on POS and CRM systems. Before that, as Junior Product Manager at Lakuemas, I launched a subscription program for a digital gold platform that made IDR 300 million in revenue in its first month, twice the initial target. I also automated KYC verification, which cut fraud incidents by 20%.
           </p>
           <p className="v2-body" style={{ margin: 0 }}>
             I believe good design only matters when it solves a real problem for users and for the business. For 6+ years I have designed SaaS dashboards, mobile apps, and the design systems behind them.
