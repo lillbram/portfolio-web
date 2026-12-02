@@ -328,7 +328,7 @@ function HomeV2({ projects, onOpen, onNav }) {
           <div className="v2-hero-kicker">Hi, I'm Bob Ellson</div>
           <h1 className="v2-hero-title">Product Designer for B2B Systems.</h1>
           <p className="v2-hero-sub">
-            I built design systems from zero to launch, and prototyping it in
+            I built design systems from zero to launch, and I prototype in
             real code.
           </p>
           <div className="v2-hero-ctas">
