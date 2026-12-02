@@ -295,12 +295,6 @@ function WorkCardV2({ project, onOpen }) {
 
 /* ── Page: Home ── */
 // Proof strip under the headline. Every figure comes from resume.pdf.
-const PROOF = [
-  { v: "10+", l: "stores live" },
-  { v: "300k+", l: "CRM profiles" },
-  { v: "98", l: "channels unified" },
-  { v: "IDR 300M", l: "first-month revenue" },
-];
 const HOW_I_WORK = [
   {
     n: "01",
@@ -337,14 +331,6 @@ function HomeV2({ projects, onOpen, onNav }) {
             I built design systems from zero to launch, and prototyping it in
             real code.
           </p>
-          <ul className="v2-proof">
-            {PROOF.map((p) => (
-              <li key={p.l}>
-                <span className="v2-proof-v">{p.v}</span>{" "}
-                <span className="v2-proof-l">{p.l}</span>
-              </li>
-            ))}
-          </ul>
           <div className="v2-hero-ctas">
             <a
               href="/work/"
