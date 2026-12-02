@@ -1011,20 +1011,21 @@
       position: relative; padding: clamp(96px, 13vh, 197px) var(--v2-gutter) clamp(32px, 8vh, 96px);
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center; gap: 48px;
-      background: radial-gradient(1200px 600px at 85% 40%, #1f5a43 0%, rgba(14, 36, 25, 0) 70%), linear-gradient(135deg, #0b1d15, #123626);
+      background:
+        linear-gradient(90deg, rgba(8, 20, 15, .62), rgba(8, 20, 15, .12) 70%),
+        linear-gradient(180deg, rgba(8, 20, 15, .45), rgba(8, 20, 15, 0) 30%),
+        url("hero-cover.webp") center / cover no-repeat #0e2419;
       color: white; overflow: hidden;
-      flex-direction: row; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 80px);
     }
-    .v2-hero-copy { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); min-width: 0; flex: 1 1 520px; }
+    .v2-hero-copy { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); min-width: 0; width: 100%; max-width: 640px; }
     .v2-proof { list-style: none; margin: 0; padding: 14px 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px 20px; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); }
     .v2-proof li { display: flex; flex-direction: column; }
     .v2-proof-v { font-size: 26px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
     .v2-proof-l { font-size: 14px; opacity: .85; line-height: 1.4; }
     @media (max-width: 640px) { .v2-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .v2-hero-shot { flex: 1 1 480px; min-width: 0; max-width: 760px; width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); }
-    @media (max-width: 900px) { .v2-hero { flex-direction: column; align-items: flex-start; min-height: 0; padding-top: 140px; } .v2-hero-shot { flex: none; } }
+    @media (max-width: 900px) { .v2-hero { padding-top: 140px; } }
     .v2-hero-kicker { font-size: 29px; font-weight: 700; }
-    .v2-hero-title { font-size: clamp(36px, min(4.4vw, 7.2vh), 62px); font-weight: 800; line-height: 1.12; margin: 0; }
+    .v2-hero-title { font-size: clamp(36px, min(4.4vw, 7.2vh), 62px); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; }
     .v2-hero-sub { font-size: 22px; font-weight: 400; line-height: 1.5; max-width: 800px; opacity: .92; }
     .v2-hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
     .v2-hero-ctas a { white-space: nowrap; }
