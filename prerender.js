@@ -106,7 +106,7 @@ writeShell(
   "work",
   buildHead(indexHtml, {
     title: "All Work | Bob Ellson",
-    description: "Every project by Bob Ellson, Product Designer & Product Manager. B2B systems, design systems and mobile apps.",
+    description: "Every project by Bob Ellson, Product Designer. B2B systems, design systems and mobile apps.",
     canonicalUrl: `${SITE}/work/`,
     ogImage: `${SITE}/og-cover.jpg`,
   })
@@ -116,7 +116,7 @@ writeShell(
   "about",
   buildHead(indexHtml, {
     title: "About, Skills & Experience | Bob Ellson",
-    description: "About Bob Ellson, Product Designer & Product Manager: experience, skills, and the tools behind his B2B systems, design systems, and mobile app work.",
+    description: "About Bob Ellson, Product Designer: experience, skills, and the tools behind his B2B systems, design systems, and mobile app work.",
     canonicalUrl: `${SITE}/about/`,
     ogImage: `${SITE}/og-cover.jpg`,
   })
